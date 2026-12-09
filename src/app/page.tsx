@@ -1,20 +1,131 @@
-export default function HomePage() {
+import Link from "next/link";
+import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/Badge";
+import { Icon } from "@/components/ui/Icon";
+import { ListRow } from "@/components/ui/ListRow";
+import { ListSection } from "@/components/ui/ListSection";
+import { Screen, ScreenBody } from "@/components/ui/Screen";
+import { Top } from "@/components/ui/Top";
+import { NavIconLink, TopNavigation } from "@/components/ui/TopNavigation";
+import { AutomationBanner } from "@/features/automation/components/AutomationBanner";
+import { AutomationStatusLine } from "@/features/automation/components/AutomationStatusLine";
+import { getAutomationStatus } from "@/features/automation/queries";
+import { groupStatusView, paidCountText, summarizeSettlements } from "@/features/groups/model";
+import { listGroupSettlements } from "@/features/groups/queries";
+import { listReviewItems } from "@/features/review/queries";
+import type { ReviewItem } from "@/features/review/types";
+import { formatWon } from "@/lib/format";
+import { routes } from "@/lib/routes";
+import type { Route } from "next";
+
+/** 홈이에요. 할 일이 먼저 보이도록 확인할 입금 건수를 제목으로 써요. P7 */
+export default async function HomePage() {
+  const [groups, reviewItems, automation] = await Promise.all([
+    listGroupSettlements(),
+    listReviewItems(),
+    getAutomationStatus(),
+  ]);
+
   return (
-    <main>
-      <p className="eyebrow">NBREAD V2</p>
-      <h1>정산 확인을 더 가볍게</h1>
-      <p className="lead">
-        금융 앱의 입금 알림을 안전하게 받아 반복 납부를 확인해요. 확실하지 않은 거래는
-        자동으로 처리하지 않고 직접 확인할 수 있게 해요.
-      </p>
-      <section className="card" aria-labelledby="setup-title">
-        <h2 id="setup-title">초기 개발 흐름</h2>
-        <ol>
-          <li>허용한 금융 앱의 새 알림을 받아요.</li>
-          <li>서버에서 형식과 중복 여부를 확인해요.</li>
-          <li>검증된 거래만 정산 후보와 연결해요.</li>
-        </ol>
-      </section>
-    </main>
+    <Screen>
+      <TopNavigation
+        leading={{
+          type: "custom",
+          node: <span className="pl-3.5 text-[1.3125rem] font-bold tracking-[-0.03em]">엔빵</span>,
+        }}
+        trailing={
+          <>
+            <NavIconLink
+              href={routes.notifications}
+              icon="bell"
+              label="알림"
+              badge={reviewItems.length > 0}
+            />
+            <NavIconLink href={routes.automation} icon="settings" label="자동화 상태" />
+          </>
+        }
+      />
+      <AutomationBanner status={automation} />
+      <ScreenBody>
+        <Top
+          title={
+            reviewItems.length > 0
+              ? `확인할 입금이 ${reviewItems.length}건 있어요`
+              : "모두 확인했어요"
+          }
+        />
+
+        {!automation.enabled ? (
+          <HomeCard
+            href={routes.automationSetup()}
+            icon="bell"
+            title="입금을 자동으로 확인해 보세요"
+            detail="금융 앱 입금 알림으로 납부를 확인해요"
+          />
+        ) : (
+          reviewItems.length > 0 && (
+            <HomeCard
+              href={routes.review}
+              icon="question"
+              title={reviewSummary(reviewItems)}
+              detail="눌러서 누구 입금인지 확인해요"
+            />
+          )
+        )}
+
+        <ListSection title="내 구독" count={groups.length} className="mt-section">
+          {groups.map(({ group, settlements }) => {
+            const summary = summarizeSettlements(settlements);
+            const status = groupStatusView(summary);
+            return (
+              <ListRow
+                key={group.id}
+                href={routes.group(group.id)}
+                showArrow={false}
+                leading={<Avatar name={group.name} shape="square" />}
+                title={group.name}
+                detail={paidCountText(summary)}
+                trailing={<Badge tone={status.tone}>{status.label}</Badge>}
+              />
+            );
+          })}
+        </ListSection>
+
+        <AutomationStatusLine status={automation} className="mt-auto pb-7 pt-6" />
+      </ScreenBody>
+    </Screen>
+  );
+}
+
+function reviewSummary(items: ReviewItem[]): string {
+  const first = items[0];
+  const name = first.candidates[0]?.memberName ?? first.transaction.depositorName;
+  const head = `${name}님 ${formatWon(first.transaction.amount)}`;
+  return items.length > 1 ? `${head} 외 ${items.length - 1}건` : head;
+}
+
+function HomeCard({
+  href,
+  icon,
+  title,
+  detail,
+}: {
+  href: Route;
+  icon: "bell" | "question";
+  title: string;
+  detail: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="flex items-center gap-3.5 rounded-xl bg-bg-neutral-weak px-5 py-[18px] transition-colors duration-fast active:bg-bg-neutral-weak-pressed"
+    >
+      <Avatar icon={icon} tone="informative" />
+      <span className="flex min-w-0 flex-1 flex-col gap-between-text">
+        <span className="text-row-title">{title}</span>
+        <span className="text-row-detail text-fg-subtle">{detail}</span>
+      </span>
+      <Icon name="chevron-right" size={18} className="flex-none text-fg-subtle" />
+    </Link>
   );
 }
