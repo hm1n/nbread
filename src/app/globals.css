@@ -2,66 +2,169 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * 디자인 시스템 v0.2 시맨틱 색 토큰이에요. 브랜드 색이 정해지기 전이라 brand는 무채색 임시값이에요.
+ * 값은 design/design-system/preview와 같아요.
+ */
 :root {
   color-scheme: light;
-  --background: #fffaf2;
-  --foreground: #2c2118;
-  --accent: #ff8a3d;
-  --panel: #ffffff;
-  --muted: #6f6258;
+  --fg-neutral: #191b1f;
+  --fg-neutral-muted: #555c67;
+  --fg-neutral-subtle: #8a919c;
+  --fg-placeholder: #a3a9b2;
+  --fg-disabled: #b9bec6;
+  --fg-positive: #1c7a4b;
+  --fg-warning: #8c5b00;
+  --fg-critical: #c23a30;
+  --fg-informative: #2b5fb8;
+  --fg-on-solid: #ffffff;
+
+  --bg-layer-basement: #f2f3f5;
+  --bg-layer-default: #ffffff;
+  --bg-layer-floating: #ffffff;
+  --bg-overlay: rgb(15 17 21 / 0.48);
+  --bg-brand-solid: #22252b;
+  --bg-brand-solid-pressed: #3a3e46;
+  --bg-neutral-solid: #4a505a;
+  --bg-neutral-solid-pressed: #5e6570;
+  --bg-neutral-weak: #eceef1;
+  --bg-neutral-weak-pressed: #dfe2e7;
+  --bg-transparent-pressed: rgb(20 24 30 / 0.06);
+  --bg-critical-solid: #c23a30;
+  --bg-critical-solid-pressed: #a93128;
+  --bg-positive-weak: #e3f4ea;
+  --bg-warning-weak: #fbf1dc;
+  --bg-informative-weak: #e5edfb;
+  --bg-critical-weak: #fce7e5;
+  --bg-highlight: #fff6d6;
+  --bg-disabled: #e9ebee;
+  --bg-inverse: #2a2d33;
+
+  --stroke-neutral-weak: #dcdfe4;
+  --stroke-neutral-muted: #eceef1;
+  --stroke-focus-ring: #3a6fd8;
+
+  --shadow-s2: 0 2px 10px rgb(10 14 20 / 0.1);
+  --shadow-s3: 0 4px 16px rgb(10 14 20 / 0.16);
 }
 
-* {
-  box-sizing: border-box;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fg-neutral: #eceef1;
+    --fg-neutral-muted: #a9b0ba;
+    --fg-neutral-subtle: #7e8590;
+    --fg-placeholder: #6b727c;
+    --fg-disabled: #565c65;
+    --fg-positive: #5cc994;
+    --fg-warning: #e3b456;
+    --fg-critical: #f08a80;
+    --fg-informative: #8fb2f2;
+    --fg-on-solid: #15171b;
+
+    --bg-layer-basement: #0f1114;
+    --bg-layer-default: #191c20;
+    --bg-layer-floating: #23272c;
+    --bg-overlay: rgb(0 0 0 / 0.6);
+    --bg-brand-solid: #eceef1;
+    --bg-brand-solid-pressed: #cbd0d7;
+    --bg-neutral-solid: #b9bfc8;
+    --bg-neutral-solid-pressed: #9ea5af;
+    --bg-neutral-weak: #2a2e34;
+    --bg-neutral-weak-pressed: #353a41;
+    --bg-transparent-pressed: rgb(255 255 255 / 0.07);
+    --bg-critical-solid: #e5675c;
+    --bg-critical-solid-pressed: #cf5449;
+    --bg-positive-weak: #15291f;
+    --bg-warning-weak: #2e2512;
+    --bg-informative-weak: #1a2640;
+    --bg-critical-weak: #351b19;
+    --bg-highlight: #3a3216;
+    --bg-disabled: #262a2f;
+    --bg-inverse: #eceef1;
+
+    --stroke-neutral-weak: #33373e;
+    --stroke-neutral-muted: #262a30;
+    --stroke-focus-ring: #8fb2f2;
+
+    --shadow-s2: 0 2px 10px rgb(0 0 0 / 0.4);
+    --shadow-s3: 0 4px 16px rgb(0 0 0 / 0.5);
+  }
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* iOS에서 기기 글자 크기를 따르면 html의 font 설정이 서체를 덮어써서 서체는 body에 둬요. */
+  body {
+    margin: 0;
+    background: var(--bg-layer-basement);
+    color: var(--fg-neutral);
+    font-family:
+      Pretendard,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Apple SD Gothic Neo",
+      "Noto Sans KR",
+      system-ui,
+      sans-serif;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--stroke-focus-ring);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: var(--bg-overlay);
+  }
 }
 
-main {
-  width: min(720px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 72px 0;
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
 }
 
-h1 {
-  margin: 12px 0 16px;
-  font-size: clamp(36px, 8vw, 64px);
-  line-height: 1.05;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
-.lead {
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.7;
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
-.card {
-  margin-top: 40px;
-  padding: 24px;
-  border: 1px solid #f0dfd0;
-  border-radius: 20px;
-  background: var(--panel);
-  box-shadow: 0 12px 40px rgb(85 50 20 / 8%);
+.animate-sheet-in {
+  animation: sheet-in 300ms cubic-bezier(0, 0, 0.15, 1);
 }
 
-.card h2 {
-  margin-top: 0;
+.animate-fade-in {
+  animation: fade-in 200ms cubic-bezier(0, 0, 0.15, 1);
 }
 
-.card ol {
-  margin-bottom: 0;
-  padding-left: 20px;
-  color: var(--muted);
-  line-height: 1.8;
+.animate-toast-in {
+  animation: toast-in 200ms cubic-bezier(0, 0, 0.15, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-in,
+  .animate-toast-in {
+    animation: fade-in 150ms linear;
+  }
 }
