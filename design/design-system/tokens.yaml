@@ -1,0 +1,151 @@
+# 엔빵 디자인 토큰 초안 v0.3
+# v0.3: 모션 토큰 세 개를 잠정으로 추가했어요. foundations.md 6장 참고.
+# v0.2: 여백을 넓히고 글자 위계를 다시 잡았어요. 미리보기 피드백 "빽빽하고 여백이 적다"를 반영했어요.
+# 구조: scale → semantic → component. 화면은 semantic만 써요.
+# 이름 규칙과 스케일 값은 SEED(Apache 2.0)를 참고했어요. 색 값은 브랜드 탐색 뒤에 채워요.
+
+scale:
+  dimension:   # px. 4px 단위
+    x0_5: 2
+    x1: 4
+    x1_5: 6
+    x2: 8
+    x2_5: 10
+    x3: 12
+    x3_5: 14
+    x4: 16
+    x5: 20
+    x6: 24
+    x8: 32
+    x10: 40
+    x12: 48
+    x13: 52
+    x14: 56
+  font-size:   # px, 코드에서는 rem
+    t1: { size: 11, line-height: 15 }
+    t2: { size: 12, line-height: 16 }
+    t3: { size: 13, line-height: 18 }
+    t4: { size: 14, line-height: 19 }
+    t5: { size: 16, line-height: 22 }
+    t6: { size: 18, line-height: 24 }
+    t7: { size: 20, line-height: 28 }
+    t8: { size: 22, line-height: 30 }
+    t4_5: { size: 15, line-height: 22 }
+    t9: { size: 24, line-height: 33 }
+    t10: { size: 26, line-height: 35 }
+    t12: { size: 32, line-height: 42 }
+  font-weight: { regular: 400, medium: 500, semibold: 600, bold: 700 }
+  palette:     # 적응형. 같은 이름이 라이트와 다크에서 반대로 매핑돼요. 값은 TBD
+    gray: [00, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+    brand: [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+    green: [100, 500, 600, 700]
+    yellow: [100, 500, 600, 700]
+    red: [100, 500, 600, 700]
+    blue: [100, 500, 600, 700]
+
+semantic:
+  color:
+    fg:
+      neutral: { value: TBD, description: 기본 글자. 금액, 이름, 제목 }
+      neutral-muted: { value: TBD, description: 보조 글자. 행 둘째 줄, 설명 }
+      neutral-subtle: { value: TBD, description: 꼭 읽지 않아도 되는 글 }
+      placeholder: { value: TBD, description: 입력 안내 }
+      disabled: { value: TBD, description: 비활성 }
+      brand: { value: TBD, description: 브랜드 강조 글자. 거의 쓰지 않아요 }
+      positive: { value: TBD, description: 납부 완료 글자와 아이콘 }
+      warning: { value: TBD, description: 수집 멈춤, 권한 꺼짐 }
+      critical: { value: TBD, description: 오류, 위험 동작 }
+      informative: { value: TBD, description: 확인 필요 }
+      on-brand-solid: { value: TBD, description: brand-solid 면 위 글자 }
+      on-critical-solid: { value: TBD, description: critical-solid 면 위 글자 }
+      on-neutral-solid: { value: TBD, description: neutral-solid 면 위 글자 }
+    bg:
+      layer-basement: { value: TBD, description: 화면 바닥 }
+      layer-default: { value: TBD, description: 일반 콘텐츠 면 }
+      layer-floating: { value: TBD, description: 시트, 다이얼로그, 토스트 }
+      overlay: { value: TBD, description: 시트와 다이얼로그 뒤 }
+      brand-solid: { value: TBD, description: 화면의 핵심 버튼 하나 }
+      brand-solid-pressed: { value: TBD }
+      neutral-solid: { value: TBD, description: 핵심이 아닌 주요 버튼 }
+      neutral-solid-pressed: { value: TBD }
+      neutral-weak: { value: TBD, description: 보조 버튼, 입력칸 }
+      neutral-weak-pressed: { value: TBD }
+      transparent-pressed: { value: TBD, description: 면이 없는 요소의 눌림 }
+      critical-solid: { value: TBD, description: 되돌릴 수 없는 동작 실행 버튼 }
+      critical-solid-pressed: { value: TBD }
+      positive-weak: { value: TBD, description: 납부완료 뱃지 }
+      warning-weak: { value: TBD, description: 상태 문제 배너 }
+      informative-weak: { value: TBD, description: 확인필요 뱃지, 안내 }
+      critical-weak: { value: TBD, description: 오류 배너 }
+      highlight: { value: TBD, description: 새 자동 정산 행 잠깐 강조 }
+      disabled: { value: TBD }
+    stroke:
+      neutral-weak: { value: TBD, description: 모양을 만드는 선. 입력칸, 카드 }
+      neutral-muted: { value: TBD, description: 섹션 구분선 }
+      focus-ring: { value: TBD, description: 키보드 초점 }
+  spacing:
+    gutter: { value: x6, description: 화면 좌우 여백. safe area 경계부터. 결정 D3 }
+    nav-to-title: { value: x2, description: 이동줄과 화면 제목 사이 }
+    title-bottom: { value: x8, description: 화면 제목 영역 아래 }
+    section: { value: x10, description: 묶음과 묶음 사이 }
+    section-head: { value: x2, description: 묶음 제목과 첫 행 사이 }
+    component: { value: x4, description: 묶음 안 요소 사이 }
+    title-desc: { value: x2, description: 제목과 설명 사이 }
+    between-text: { value: x1, description: 행 첫 줄과 둘째 줄처럼 한 덩어리인 글 }
+    between-chips: { value: x2, description: 칩과 뱃지 사이 }
+    row-y: { value: x3_5, description: 목록 행 위아래 안쪽 여백. 행 사이 선 대신 }
+    card-padding: { value: x5, description: 카드 안쪽 여백 }
+    card-block: { value: x6, description: 카드 안 덩어리 사이 }
+    inset: { value: x4, description: 화면 안 둥근 면(카드, 배너, 토스트)의 좌우 여백. gutter - 8 }
+    screen-bottom: { value: x10, description: 하단 버튼 없는 화면 맨 아래 }
+  radius:
+    sm: { value: 8, description: 작은 버튼, 뱃지 }
+    md: { value: 14, description: 일반 버튼, 입력칸, 배너, 토스트, 카드 안쪽 면 }
+    lg: { value: 16, description: 하단 버튼 }
+    xl: { value: 20, description: 카드 }
+    2xl: { value: 24, description: 다이얼로그 }
+    sheet: { value: 28, description: 바텀시트 윗모서리 }
+    full: { value: 9999, description: 칩, 아바타, 뱃지 }
+  shadow:
+    s2: { value: "0 2px 10px", description: 바텀시트, 하단 버튼 영역. 투명도는 테마별 TBD }
+    s3: { value: "0 4px 16px", description: 다이얼로그, 토스트 }
+  motion:
+    duration-fast: { value: 150ms, description: 누름, 색 전환 }
+    duration-base: { value: 200ms, description: 접기 펼치기, 토스트 }
+    duration-slow: { value: 300ms, description: 시트, 다이얼로그 }
+    easing-standard: { value: "cubic-bezier(0.35, 0, 0.35, 1)" }
+    easing-enter: { value: "cubic-bezier(0, 0, 0.15, 1)" }
+    easing-exit: { value: "cubic-bezier(0.35, 0, 1, 1)" }
+    # v0.3 인터랙션 고도화에서 추가했어요. 값은 잠정이라 실제 기기 확인 뒤 확정해요.
+    duration-highlight: { value: 1000ms, description: 새 결과 행을 한 번 밝히는 시간 }
+    offset: { value: 8px, description: 토스트처럼 아래에서 올라오는 요소의 이동 거리 }
+    scale-from: { value: 0.96, description: 다이얼로그가 나타날 때 시작 크기, 카드가 빠질 때 끝 크기 }
+  text:   # 용도 스타일
+    amount-hero: { scale: t12, weight: bold, numeric: tabular, letter-spacing: -3% }
+    screen-title: { scale: t9, weight: bold, letter-spacing: -2.5% }
+    sheet-title: { scale: t8, weight: bold, letter-spacing: -2% }
+    card-title: { scale: t7, weight: bold, letter-spacing: -2%, description: 확인 대기 카드 질문 }
+    dialog-title: { scale: t7, weight: bold, letter-spacing: -2% }
+    section-title: { scale: t6, weight: bold, letter-spacing: -1.5%, description: 묶음 제목. 화면 안 둘째 위계 }
+    row-title: { scale: t5, weight: semibold, numeric: tabular, letter-spacing: -1% }
+    body: { scale: t5, line-height: 24, weight: regular }
+    body-small: { scale: t4_5, weight: regular }
+    row-detail: { scale: t3, weight: regular, color: fg.neutral-subtle }
+    caption: { scale: t2, weight: regular, color: fg.neutral-subtle }
+    button-cta: { size: 17, line-height: 24, weight: bold }
+    button: { scale: t5, weight: semibold }
+
+component:
+  button:
+    cta: { height: x14, radius: lg, padding-x: x6 }
+    large: { height: x13, radius: md, padding-x: x5 }
+    medium: { height: x10, radius: 10, padding-x: x4 }
+    small: { height: x8, radius: sm, padding-x: x3 }
+  top-navigation: { height: x14 }
+  text-field: { height: x14, radius: md, padding-x: 18 }
+  bottom-sheet: { max-height: "90%", max-width: 480 }
+  alert-dialog: { max-width: 300, padding: "28 24 20", radius: 2xl }
+  review-card: { padding: "24 20 16", radius: xl, gap: card-block }
+  toast: { duration: 4000ms, duration-with-action: 6000ms }
+  list-row: { padding-y: row-y, padding-x: gutter, min-height-2line: 72, min-height-1line: 60, lead-gap: 14, divider: none, pressed-inset: x2, pressed-radius: 14 }
+  avatar: { list: 40 }

@@ -2,66 +2,321 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * 디자인 시스템 v0.2 시맨틱 색 토큰이에요. 브랜드 색이 정해지기 전이라 brand는 무채색 임시값이에요.
+ * 값은 design/design-system/preview와 같아요.
+ */
 :root {
   color-scheme: light;
-  --background: #fffaf2;
-  --foreground: #2c2118;
-  --accent: #ff8a3d;
-  --panel: #ffffff;
-  --muted: #6f6258;
+  --fg-neutral: #191b1f;
+  --fg-neutral-muted: #555c67;
+  --fg-neutral-subtle: #8a919c;
+  --fg-placeholder: #a3a9b2;
+  --fg-disabled: #b9bec6;
+  --fg-positive: #1c7a4b;
+  --fg-warning: #8c5b00;
+  --fg-critical: #c23a30;
+  --fg-informative: #2b5fb8;
+  --fg-on-solid: #ffffff;
+
+  --bg-layer-basement: #f2f3f5;
+  --bg-layer-default: #ffffff;
+  --bg-layer-floating: #ffffff;
+  --bg-overlay: rgb(15 17 21 / 0.48);
+  --bg-brand-solid: #22252b;
+  --bg-brand-solid-pressed: #3a3e46;
+  --bg-neutral-solid: #4a505a;
+  --bg-neutral-solid-pressed: #5e6570;
+  --bg-neutral-weak: #eceef1;
+  --bg-neutral-weak-pressed: #dfe2e7;
+  --bg-transparent-pressed: rgb(20 24 30 / 0.06);
+  --bg-critical-solid: #c23a30;
+  --bg-critical-solid-pressed: #a93128;
+  --bg-positive-weak: #e3f4ea;
+  --bg-warning-weak: #fbf1dc;
+  --bg-informative-weak: #e5edfb;
+  --bg-critical-weak: #fce7e5;
+  --bg-highlight: #fff6d6;
+  --bg-disabled: #e9ebee;
+  --bg-inverse: #2a2d33;
+
+  --stroke-neutral-weak: #dcdfe4;
+  --stroke-neutral-muted: #eceef1;
+  --stroke-focus-ring: #3a6fd8;
+
+  --shadow-s2: 0 2px 10px rgb(10 14 20 / 0.1);
+  --shadow-s3: 0 4px 16px rgb(10 14 20 / 0.16);
+
+  /* 모션 토큰이에요. foundations.md 6장과 같은 값이에요. */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  /* 행 강조는 1초 동안 한 번만이에요. components.md ListRow */
+  --duration-highlight: 1000ms;
+  --ease-standard: cubic-bezier(0.35, 0, 0.35, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.15, 1);
+  --ease-exit: cubic-bezier(0.35, 0, 1, 1);
+  /* 들어오고 나가는 요소가 움직이는 거리와 크기예요. 작게 둬서 내용이 흔들려 보이지 않게 해요. */
+  --motion-offset: 8px;
+  --motion-scale-from: 0.96;
 }
 
-* {
-  box-sizing: border-box;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fg-neutral: #eceef1;
+    --fg-neutral-muted: #a9b0ba;
+    --fg-neutral-subtle: #7e8590;
+    --fg-placeholder: #6b727c;
+    --fg-disabled: #565c65;
+    --fg-positive: #5cc994;
+    --fg-warning: #e3b456;
+    --fg-critical: #f08a80;
+    --fg-informative: #8fb2f2;
+    --fg-on-solid: #15171b;
+
+    --bg-layer-basement: #0f1114;
+    --bg-layer-default: #191c20;
+    --bg-layer-floating: #23272c;
+    --bg-overlay: rgb(0 0 0 / 0.6);
+    --bg-brand-solid: #eceef1;
+    --bg-brand-solid-pressed: #cbd0d7;
+    --bg-neutral-solid: #b9bfc8;
+    --bg-neutral-solid-pressed: #9ea5af;
+    --bg-neutral-weak: #2a2e34;
+    --bg-neutral-weak-pressed: #353a41;
+    --bg-transparent-pressed: rgb(255 255 255 / 0.07);
+    --bg-critical-solid: #e5675c;
+    --bg-critical-solid-pressed: #cf5449;
+    --bg-positive-weak: #15291f;
+    --bg-warning-weak: #2e2512;
+    --bg-informative-weak: #1a2640;
+    --bg-critical-weak: #351b19;
+    --bg-highlight: #3a3216;
+    --bg-disabled: #262a2f;
+    --bg-inverse: #eceef1;
+
+    --stroke-neutral-weak: #33373e;
+    --stroke-neutral-muted: #262a30;
+    --stroke-focus-ring: #8fb2f2;
+
+    --shadow-s2: 0 2px 10px rgb(0 0 0 / 0.4);
+    --shadow-s3: 0 4px 16px rgb(0 0 0 / 0.5);
+  }
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* iOS에서 기기 글자 크기를 따르면 html의 font 설정이 서체를 덮어써서 서체는 body에 둬요. */
+  body {
+    margin: 0;
+    background: var(--bg-layer-basement);
+    color: var(--fg-neutral);
+    font-family:
+      Pretendard,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Apple SD Gothic Neo",
+      "Noto Sans KR",
+      system-ui,
+      sans-serif;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--stroke-focus-ring);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: var(--bg-overlay);
+  }
 }
 
-main {
-  width: min(720px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 72px 0;
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
+/*
+ * 모션 클래스예요. 상황마다 하나씩 정해 두고 컴포넌트는 이름만 붙여요.
+ * 열림과 닫힘은 data-state="open" | "closed"로 나눠요. 닫힘 모션이 끝나면 스크립트가 요소를 치워요.
+ * 동작 줄이기 설정이면 이동과 크기 변화를 끄고 투명도 변화만 남겨요. foundations.md 6장
+ */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
-h1 {
-  margin: 12px 0 16px;
-  font-size: clamp(36px, 8vw, 64px);
-  line-height: 1.05;
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
 }
 
-.lead {
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.7;
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
 }
 
-.card {
-  margin-top: 40px;
-  padding: 24px;
-  border: 1px solid #f0dfd0;
-  border-radius: 20px;
-  background: var(--panel);
-  box-shadow: 0 12px 40px rgb(85 50 20 / 8%);
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
 }
 
-.card h2 {
-  margin-top: 0;
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--motion-scale-from));
+  }
 }
 
-.card ol {
-  margin-bottom: 0;
-  padding-left: 20px;
-  color: var(--muted);
-  line-height: 1.8;
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--motion-scale-from));
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-offset));
+  }
+}
+
+@keyframes sink-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--motion-offset));
+  }
+}
+
+@keyframes highlight {
+  from,
+  30% {
+    background-color: var(--bg-highlight);
+  }
+}
+
+@layer components {
+  /* 누름 반응. 면 색은 각 컴포넌트의 active 클래스가 바꾸고, 여기서는 크기를 줄여요. 배율은 PressFeedback이 정해요. */
+  .motion-press {
+    transition-property: background-color, color, transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .motion-press:active {
+    /* 스크립트가 아직 배율을 못 정했을 때만 쓰는 값이에요. */
+    transform: scale(var(--press-scale, 0.98));
+  }
+
+  /* 바텀시트 본체 */
+  .motion-sheet {
+    animation: sheet-in var(--duration-slow) var(--ease-enter) both;
+  }
+
+  [data-state="closed"] .motion-sheet {
+    animation: sheet-out var(--duration-slow) var(--ease-exit) both;
+  }
+
+  /* 다이얼로그 상자 */
+  .motion-dialog {
+    animation: pop-in var(--duration-slow) var(--ease-enter) both;
+  }
+
+  .motion-dialog[data-state="closed"] {
+    animation: pop-out var(--duration-slow) var(--ease-exit) both;
+  }
+
+  /* 모달 뒤 어두운 막. 본체와 같은 시간에 움직여야 한 장면으로 보여요. */
+  .motion-backdrop::backdrop {
+    animation: fade-in var(--duration-slow) var(--ease-enter) both;
+  }
+
+  .motion-backdrop[data-state="closed"]::backdrop {
+    animation: fade-out var(--duration-slow) var(--ease-exit) both;
+  }
+
+  /* 토스트 */
+  .motion-toast {
+    animation: rise-in var(--duration-base) var(--ease-enter) both;
+  }
+
+  .motion-toast[data-state="closed"] {
+    animation: sink-out var(--duration-base) var(--ease-exit) both;
+  }
+
+  /* 화면 안에 새로 나타나는 안내 문구나 빈 상태 */
+  .motion-fade-in {
+    animation: fade-in var(--duration-base) var(--ease-enter) both;
+  }
+
+  /* 새로 들어온 결과 행을 한 번 밝혀요. 색만 바뀌어서 동작 줄이기 설정에서도 남겨요. */
+  .motion-highlight {
+    animation: highlight var(--duration-highlight) var(--ease-standard);
+  }
+
+  /*
+   * 접는 묶음. ::details-content를 아는 브라우저는 높이까지 부드럽게 열고 닫아요.
+   * 세로만 잘라서 눌림 면이 좌우로 8px 나가는 행도 잘리지 않아요.
+   */
+  .motion-collapsible {
+    interpolate-size: allow-keywords;
+  }
+
+  .motion-collapsible::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow-x: visible;
+    overflow-y: clip;
+    transition:
+      block-size var(--duration-base) var(--ease-standard),
+      opacity var(--duration-base) var(--ease-standard),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+
+  .motion-collapsible[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* ::details-content를 모르는 브라우저는 열 때만 내용을 서서히 보여줘요. */
+  @supports not selector(::details-content) {
+    .motion-collapsible[open] > :not(summary) {
+      animation: fade-in var(--duration-base) var(--ease-enter) both;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-press:active {
+    transform: none;
+  }
+
+  .motion-sheet,
+  .motion-dialog,
+  .motion-toast {
+    animation-name: fade-in;
+  }
+
+  [data-state="closed"] .motion-sheet,
+  .motion-dialog[data-state="closed"],
+  .motion-toast[data-state="closed"] {
+    animation-name: fade-out;
+  }
+
+  .motion-collapsible::details-content {
+    transition-property: opacity, content-visibility;
+  }
 }

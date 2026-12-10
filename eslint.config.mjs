@@ -6,9 +6,11 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 const compat = new FlatCompat({ baseDirectory: dirname });
 
-export default [
+const config = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: [".next/**", "android/**", "coverage/**", "out/**"],
+    ignores: [".next/**", "android/**", "coverage/**", "out/**", "next-env.d.ts"],
   },
 ];
+
+export default config;
