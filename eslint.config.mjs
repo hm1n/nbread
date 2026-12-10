@@ -9,7 +9,7 @@ const compat = new FlatCompat({ baseDirectory: dirname });
 const config = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: [".next/**", "android/**", "coverage/**", "out/**"],
+    ignores: [".next/**", "android/**", "coverage/**", "out/**", "next-env.d.ts"],
   },
 ];
 

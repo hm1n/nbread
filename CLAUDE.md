@@ -49,5 +49,5 @@ CI도 같은 명령을 실행해요. 작업을 마치기 전에 실행하고, �
 
 - commit 메시지는 한국어 Conventional Commits예요. 예: `feat: 확인 대기 화면 추가`
 - 한 commit에는 한 가지 목적만 담아요.
-- `next-env.d.ts`는 빌드할 때 저절로 바뀌는 파일이라 commit하지 않아요.
+- `next-env.d.ts`는 Next.js가 만드는 파일이라 저장소에 두지 않아요. `npm run typecheck`가 다시 만들어요.
 - PR은 `/pull-request` 스킬로 올려요. 브랜치 이름은 `{태그}/#{이슈번호}-{작업키워드}`예요.
