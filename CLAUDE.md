@@ -5,8 +5,7 @@
 ## 기준 문서
 
 - 제품 요구사항: Notion PRD. `ntn pages get 423e7e8fdd1281d584e9f43209353f05`로 읽어요.
-- 기술 구조: `docs/architecture.md`
-- 화면 구조: `docs/design/screen-structure.html`
+- 개발 문서: `docs/_index.md`에서 목록과 관리 규칙을 먼저 확인해요.
 - 디자인: `design/design-system/README.md`부터 읽어요. UX 원칙과 문구 규칙은 `design/research/PRINCIPLES-draft.md`예요.
 
 문서와 다르게 구현해야 하면 먼저 사용자에게 물어봐요. 결정이 나면 해당 문서도 함께 고쳐요.
