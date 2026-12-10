@@ -46,6 +46,19 @@
 
   --shadow-s2: 0 2px 10px rgb(10 14 20 / 0.1);
   --shadow-s3: 0 4px 16px rgb(10 14 20 / 0.16);
+
+  /* 모션 토큰이에요. foundations.md 6장과 같은 값이에요. */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  /* 행 강조는 1초 동안 한 번만이에요. components.md ListRow */
+  --duration-highlight: 1000ms;
+  --ease-standard: cubic-bezier(0.35, 0, 0.35, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.15, 1);
+  --ease-exit: cubic-bezier(0.35, 0, 1, 1);
+  /* 들어오고 나가는 요소가 움직이는 거리와 크기예요. 작게 둬서 내용이 흔들려 보이지 않게 해요. */
+  --motion-offset: 8px;
+  --motion-scale-from: 0.96;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -131,40 +144,179 @@
   }
 }
 
-@keyframes sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-}
-
+/*
+ * 모션 클래스예요. 상황마다 하나씩 정해 두고 컴포넌트는 이름만 붙여요.
+ * 열림과 닫힘은 data-state="open" | "closed"로 나눠요. 닫힘 모션이 끝나면 스크립트가 요소를 치워요.
+ * 동작 줄이기 설정이면 이동과 크기 변화를 끄고 투명도 변화만 남겨요. foundations.md 6장
+ */
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
 
-@keyframes toast-in {
-  from {
+@keyframes fade-out {
+  to {
     opacity: 0;
-    transform: translateY(8px);
   }
 }
 
-.animate-sheet-in {
-  animation: sheet-in 300ms cubic-bezier(0, 0, 0.15, 1);
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
 }
 
-.animate-fade-in {
-  animation: fade-in 200ms cubic-bezier(0, 0, 0.15, 1);
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
 }
 
-.animate-toast-in {
-  animation: toast-in 200ms cubic-bezier(0, 0, 0.15, 1);
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--motion-scale-from));
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--motion-scale-from));
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-offset));
+  }
+}
+
+@keyframes sink-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--motion-offset));
+  }
+}
+
+@keyframes highlight {
+  from,
+  30% {
+    background-color: var(--bg-highlight);
+  }
+}
+
+@layer components {
+  /* 누름 반응. 면 색은 각 컴포넌트의 active 클래스가 바꾸고, 여기서는 크기를 줄여요. 배율은 PressFeedback이 정해요. */
+  .motion-press {
+    transition-property: background-color, color, transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .motion-press:active {
+    /* 스크립트가 아직 배율을 못 정했을 때만 쓰는 값이에요. */
+    transform: scale(var(--press-scale, 0.98));
+  }
+
+  /* 바텀시트 본체 */
+  .motion-sheet {
+    animation: sheet-in var(--duration-slow) var(--ease-enter) both;
+  }
+
+  [data-state="closed"] .motion-sheet {
+    animation: sheet-out var(--duration-slow) var(--ease-exit) both;
+  }
+
+  /* 다이얼로그 상자 */
+  .motion-dialog {
+    animation: pop-in var(--duration-slow) var(--ease-enter) both;
+  }
+
+  .motion-dialog[data-state="closed"] {
+    animation: pop-out var(--duration-slow) var(--ease-exit) both;
+  }
+
+  /* 모달 뒤 어두운 막. 본체와 같은 시간에 움직여야 한 장면으로 보여요. */
+  .motion-backdrop::backdrop {
+    animation: fade-in var(--duration-slow) var(--ease-enter) both;
+  }
+
+  .motion-backdrop[data-state="closed"]::backdrop {
+    animation: fade-out var(--duration-slow) var(--ease-exit) both;
+  }
+
+  /* 토스트 */
+  .motion-toast {
+    animation: rise-in var(--duration-base) var(--ease-enter) both;
+  }
+
+  .motion-toast[data-state="closed"] {
+    animation: sink-out var(--duration-base) var(--ease-exit) both;
+  }
+
+  /* 화면 안에 새로 나타나는 안내 문구나 빈 상태 */
+  .motion-fade-in {
+    animation: fade-in var(--duration-base) var(--ease-enter) both;
+  }
+
+  /* 새로 들어온 결과 행을 한 번 밝혀요. 색만 바뀌어서 동작 줄이기 설정에서도 남겨요. */
+  .motion-highlight {
+    animation: highlight var(--duration-highlight) var(--ease-standard);
+  }
+
+  /*
+   * 접는 묶음. ::details-content를 아는 브라우저는 높이까지 부드럽게 열고 닫아요.
+   * 세로만 잘라서 눌림 면이 좌우로 8px 나가는 행도 잘리지 않아요.
+   */
+  .motion-collapsible {
+    interpolate-size: allow-keywords;
+  }
+
+  .motion-collapsible::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow-x: visible;
+    overflow-y: clip;
+    transition:
+      block-size var(--duration-base) var(--ease-standard),
+      opacity var(--duration-base) var(--ease-standard),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+
+  .motion-collapsible[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* ::details-content를 모르는 브라우저는 열 때만 내용을 서서히 보여줘요. */
+  @supports not selector(::details-content) {
+    .motion-collapsible[open] > :not(summary) {
+      animation: fade-in var(--duration-base) var(--ease-enter) both;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-sheet-in,
-  .animate-toast-in {
-    animation: fade-in 150ms linear;
+  .motion-press:active {
+    transform: none;
+  }
+
+  .motion-sheet,
+  .motion-dialog,
+  .motion-toast {
+    animation-name: fade-in;
+  }
+
+  [data-state="closed"] .motion-sheet,
+  .motion-dialog[data-state="closed"],
+  .motion-toast[data-state="closed"] {
+    animation-name: fade-out;
+  }
+
+  .motion-collapsible::details-content {
+    transition-property: opacity, content-visibility;
   }
 }

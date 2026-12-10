@@ -115,15 +115,16 @@ const config: Config = {
       maxWidth: {
         screen: "480px",
       },
+      // 모션 값은 globals.css의 CSS 변수에 있어요. 스크립트 모션도 같은 변수를 읽어요.
       transitionDuration: {
-        fast: "150ms",
-        base: "200ms",
-        slow: "300ms",
+        fast: "var(--duration-fast)",
+        base: "var(--duration-base)",
+        slow: "var(--duration-slow)",
       },
       transitionTimingFunction: {
-        standard: "cubic-bezier(0.35, 0, 0.35, 1)",
-        enter: "cubic-bezier(0, 0, 0.15, 1)",
-        exit: "cubic-bezier(0.35, 0, 1, 1)",
+        standard: "var(--ease-standard)",
+        enter: "var(--ease-enter)",
+        exit: "var(--ease-exit)",
       },
     },
   },

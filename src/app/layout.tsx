@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { PressFeedback } from "@/components/ui/PressFeedback";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ko">
       <body>
         <ToastProvider>{children}</ToastProvider>
+        <PressFeedback />
       </body>
     </html>
   );
