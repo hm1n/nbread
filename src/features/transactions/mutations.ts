@@ -4,7 +4,7 @@
 type Mutation<Input> = (input: Input) => Promise<void>;
 const notConnected = async () => {};
 
-/** 정산 반영을 취소하고 입금을 확인 대기로 돌려보내요. 행선지는 원칙 P4 결정에 따라 바뀔 수 있어요. */
+/** 정산 반영을 취소하고 입금을 확인 대기로 돌려보내요. 원칙 P4 결정이에요. */
 export const cancelApplication: Mutation<{ transactionId: string }> = notConnected;
 
 export const undoCancelApplication: Mutation<{ transactionId: string }> = notConnected;

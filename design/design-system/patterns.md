@@ -17,7 +17,7 @@ BottomCTA          (행동이 필요한 화면만)
 | 화면 | 구성 |
 | --- | --- |
 | 그룹 상세 및 정산 | TopNavigation, AmountHeader, [PageBanner], 확인 필요 묶음, 미납 묶음, 납부 완료 묶음(접힘), AutomationStatus |
-| 거래 확인 대기 | TopNavigation, Top("확인할 입금 N건"), ReviewCard 목록 또는 한 장씩, 0건이면 Result |
+| 거래 확인 대기 | TopNavigation, Top("확인할 입금 N건"), ReviewCard 목록, 0건이면 Result |
 | 거래 및 처리 상세 | TopNavigation, 금액(`amount-hero`), 입금 정보 ListRow, EvidenceList, 하단 "반영 취소" `neutral-weak` |
 | 자동화 설정 | 단계 흐름. 소개, 앱 선택, 동의, 권한, 테스트 입금, 완료(Result). 각 단계 BottomCTA |
 | 자동화 상태 | TopNavigation, Top, 상태 ListRow 3개(마지막 수집, 권한, 전송 대기), 지원 앱 목록, 자동화 끄기 Switch |
@@ -33,7 +33,7 @@ BottomCTA          (행동이 필요한 화면만)
 | 미납 | 미납 | neutral | critical을 쓰지 않아요. 잘못이 아니에요 |
 | 확인 대기 | 확인필요 | informative | |
 | 제외 | 관련 없음 | neutral | 확인 대기 기록에서만 보여요 |
-| 반영 취소 | 확인필요 | informative | 결정 P4에 따라 바뀔 수 있어요 |
+| 반영 취소 | 확인필요 | informative | 확인 대기로 돌아가요. 결정 P4 |
 | 수집 멈춤 | 확인할 수 없음 | warning | 미납으로 표시하지 않아요 |
 
 ## 3. 숫자와 날짜
@@ -64,7 +64,7 @@ SEED 시간 기준을 따라요.
 | --- | --- | --- |
 | 확인 대기 제외 | 예 | 실행 취소 토스트 |
 | 추천 확정 | 예 | 실행 취소 토스트, 이후에는 상세에서 반영 취소 |
-| 정산 반영 취소 | 예 | 실행 취소 토스트. 행선지는 결정 P4 |
+| 정산 반영 취소 | 예 | 실행 취소 토스트. 입금은 확인 대기로 가요. 결정 P4 |
 | 별칭 삭제 | 아니요 | AlertDialog |
 | 그룹원 삭제 | 아니요 | AlertDialog |
 | 자동화 끄기 | 예 | Switch, 확인 없이 바로 |
