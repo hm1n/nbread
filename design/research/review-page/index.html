@@ -1,0 +1,449 @@
+<title>엔빵 퓨샷 검토</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 검토 도구: 위에 진행 상황과 필터를 고정하고, 원칙 목록 다음에 카드 격자를 둬요. 판정은 도장처럼 한 번 눌러 찍어요. */
+:root {
+  --bg: #F4F5F7; --surface: #FFFFFF; --sunken: #ECEEF2; --fg: #15181E; --muted: #5A6170; --line: #DADEE5;
+  --accent: #2C4FC4; --accent-soft: #E7ECFB;
+  --good: #1D7348; --good-soft: #E3F3EA; --hold: #8A5F00; --hold-soft: #FBF0D6; --bad: #B0352C; --bad-soft: #FBE6E3;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111317; --surface: #1A1D23; --sunken: #0D0F12; --fg: #E7E9ED; --muted: #9AA1AE; --line: #2B3038;
+  --accent: #94A9FF; --accent-soft: #1F2742;
+  --good: #63C795; --good-soft: #15291F; --hold: #E6B652; --hold-soft: #2E2511; --bad: #F2897F; --bad-soft: #351A18; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #1A1D23; --sunken: #0D0F12; --fg: #E7E9ED; --muted: #9AA1AE; --line: #2B3038;
+  --accent: #94A9FF; --accent-soft: #1F2742;
+  --good: #63C795; --good-soft: #15291F; --hold: #E6B652; --hold-soft: #2E2511; --bad: #F2897F; --bad-soft: #351A18; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; word-break: keep-all; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.intro { padding-block: 32px 20px; }
+header.intro h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+header.intro p { color: var(--muted); max-width: 64ch; margin: 8px 0 0; }
+.notice { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--hold-soft); color: var(--hold); font-size: 14px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-block: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 14px; }
+.progress strong { font-variant-numeric: tabular-nums; }
+.meter { flex: 1 1 160px; height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; display: flex; }
+.meter span { display: block; height: 100%; }
+.save { margin-left: auto; color: var(--muted); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.fgroup { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fgroup > span { color: var(--muted); font-size: 13px; margin-right: 2px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; min-height: 32px; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.chip.clear { border-style: dashed; }
+
+section.block { padding-block: 36px 8px; }
+.block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 16px; }
+.block-head h2 { font-size: 21px; font-weight: 700; }
+.block-head p { color: var(--muted); margin: 0; font-size: 14px; }
+
+.plist { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.prow { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 16px; padding: 18px 20px; border-top: 1px solid var(--line); }
+.prow:first-child { border-top: 0; }
+.pid { font-family: var(--font-mono); color: var(--muted); font-size: 13px; padding-top: 3px; }
+.pbody { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pbody h3 { font-size: 16px; font-weight: 600; }
+.pcrit { margin: 0; color: var(--muted); font-size: 14px; }
+.pcrit b { color: var(--fg); font-weight: 600; }
+.srcs { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 12.5px; }
+.srcs span { background: var(--sunken); color: var(--muted); padding: 1px 8px; border-radius: 4px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 13.5px; text-align: left; align-self: flex-start; min-height: 28px; }
+.pside { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 0; }
+
+.verdict { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.verdict button { border: 0; background: transparent; padding: 0 12px; min-height: 40px; min-width: 48px; font-size: 13.5px; cursor: pointer; color: var(--muted); border-left: 1px solid var(--line); }
+.verdict button:first-child { border-left: 0; }
+.verdict button[aria-pressed="true"][data-v="good"] { background: var(--good-soft); color: var(--good); font-weight: 600; }
+.verdict button[aria-pressed="true"][data-v="hold"] { background: var(--hold-soft); color: var(--hold); font-weight: 600; }
+.verdict button[aria-pressed="true"][data-v="bad"] { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+textarea.note { width: 100%; min-height: 40px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13.5px; line-height: 1.5; }
+textarea.note::placeholder { color: var(--muted); }
+.prow .pside { width: 260px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+.card[data-v="good"] { border-color: var(--good); }
+.card[data-v="bad"] { border-color: var(--bad); }
+.card[data-v="hold"] { border-color: var(--hold); }
+.thumb { position: relative; background: var(--sunken); aspect-ratio: 4 / 3; max-width: 100%; border: 0; padding: 0; cursor: zoom-in; display: block; width: 100%; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumb .count { position: absolute; right: 8px; bottom: 8px; background: var(--fg); color: var(--surface); font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+.textonly { background: var(--sunken); padding: 16px; color: var(--muted); font-size: 13.5px; display: flex; align-items: center; min-height: 72px; }
+.cbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.cmeta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.tag { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+.tag.official { color: var(--accent); border-color: var(--accent); }
+.card h3 { font-size: 15.5px; font-weight: 600; }
+.card p { margin: 0; font-size: 14px; }
+.card .why { color: var(--fg); }
+.card .where { color: var(--muted); font-size: 13px; }
+.card .src a { color: var(--accent); font-size: 13px; text-decoration: none; }
+.card .src a:hover { text-decoration: underline; }
+.cfoot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.empty { padding: 32px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+
+.general { padding-block: 36px 64px; }
+.general textarea { min-height: 120px; font-size: 14.5px; }
+
+dialog { border: 0; padding: 0; background: var(--surface); color: var(--fg); border-radius: 12px; max-width: min(1000px, 94vw); width: 100%; }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+.lb-top { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.lb-top h3 { font-size: 15px; flex: 1; min-width: 0; }
+.lb-top button { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; min-height: 40px; min-width: 44px; padding: 0 12px; cursor: pointer; }
+.lb-img { background: var(--sunken); display: flex; justify-content: center; max-height: 80vh; overflow: auto; }
+.lb-img img { max-width: 100%; height: auto; object-fit: contain; }
+
+@media (max-width: 720px) {
+  .prow { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .pid { padding-top: 0; }
+  .prow .pside { width: auto; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .save { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) { .chip, .verdict button { transition: background-color 120ms, color 120ms; } }
+</style>
+
+<header class="wrap intro">
+  <h1>엔빵 퓨샷 검토</h1>
+  <p>리서치로 모은 원칙 후보 12개와 퓨샷 카드 37장이에요. 항목마다 좋아요, 애매해요, 별로예요 중 하나를 누르고, 이유가 있으면 메모에 적어 주세요. 누르는 즉시 저장되고, 이 결과로 엔빵 디자인 원칙을 정리해요.</p>
+  <div class="notice" id="notice" hidden></div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="progress">
+      <span>검토 <strong id="doneCount">0</strong> / <strong id="totalCount">0</strong></span>
+      <span>좋아요 <strong id="goodCount">0</strong></span>
+      <span>애매해요 <strong id="holdCount">0</strong></span>
+      <span>별로예요 <strong id="badCount">0</strong></span>
+      <div class="meter" aria-hidden="true"><span id="mGood" style="background:var(--good)"></span><span id="mHold" style="background:var(--hold)"></span><span id="mBad" style="background:var(--bad)"></span></div>
+      <span class="save" id="saveState" role="status">저장 공간에 연결하는 중이에요</span>
+    </div>
+    <div class="filters">
+      <div class="fgroup" id="fStatus"><span>상태</span></div>
+      <div class="fgroup" id="fSource"><span>출처</span></div>
+      <div class="fgroup" id="fPrinciple" hidden><span>원칙</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="block" aria-labelledby="pTitle">
+    <div class="block-head"><h2 id="pTitle">원칙 후보</h2><p>두 곳 이상의 출처가 같은 말을 한 것만 골랐어요. "확인 기준"은 나중에 리뷰어가 화면에서 직접 확인할 항목이에요.</p></div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <section class="block" aria-labelledby="cTitle">
+    <div class="block-head"><h2 id="cTitle">퓨샷 카드</h2><p>이미지를 누르면 크게 볼 수 있어요. 공식은 회사가 직접 낸 자료, 2차는 기사나 사용법 글이에요.</p></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="gridEmpty" hidden>조건에 맞는 카드가 없어요. 필터를 바꿔 보세요.</div>
+  </section>
+
+  <section class="general" aria-labelledby="gTitle">
+    <div class="block-head"><h2 id="gTitle">전체 의견</h2><p>빠진 레퍼런스, 직접 캡처해 올 화면, 전반적인 취향을 자유롭게 적어 주세요.</p></div>
+    <textarea class="note" id="note-general" data-id="general" aria-label="전체 의견" placeholder="예: 토스 송금 완료 화면처럼 숫자가 크게 보이는 쪽이 좋아요"></textarea>
+  </section>
+</main>
+
+<dialog id="lb" aria-labelledby="lbTitle">
+  <div class="lb-top">
+    <h3 id="lbTitle"></h3>
+    <button type="button" id="lbPrev" aria-label="이전 이미지">이전</button>
+    <span id="lbPos" style="font-size:13px;color:var(--muted)"></span>
+    <button type="button" id="lbNext" aria-label="다음 이미지">다음</button>
+    <button type="button" id="lbClose">닫기</button>
+  </div>
+  <div class="lb-img"><img id="lbImg" alt=""></div>
+</dialog>
+
+<script>
+const SOURCES = { toss: "토스", daangn: "당근", kr: "국내 금융", global: "해외와 플랫폼" };
+const PRINCIPLES = [
+  { id: "C1", title: "한 화면에 결정 하나, 가장 강한 버튼은 하나", crit: "화면 목적을 제목 한 줄로 말할 수 있고, 가장 강하게 강조한 버튼이 하나뿐이에요.", srcs: ["토스 One Thing", "당근 SEED 버튼", "카카오뱅크", "Apple"] },
+  { id: "C2", title: "추천은 질문 하나와 근거 한 줄로 보여줘요", crit: "확인 대기 카드가 예 또는 아니오로 답할 질문으로 시작하고, 바로 아래에 근거가 한 줄 있어요.", srcs: ["토스 계좌 추천", "Google PAIR", "Copilot"] },
+  { id: "C3", title: "신뢰도는 퍼센트 대신 조건 일치 목록으로 보여줘요", crit: "화면에 퍼센트가 없고, 이름, 금액, 기간 같은 조건마다 일치 여부가 아이콘과 글자로 보여요.", srcs: ["Google PAIR", "Microsoft HAX", "당근 프로필 개편"] },
+  { id: "C4", title: "자동 처리한 건은 표시하고, 취소하면 확인 대기로 돌아가요", crit: "자동 정산 건에 자동 표시가 있고, 반영을 취소하면 입금은 확인 대기로, 정산은 미납으로 돌아가요.", srcs: ["Copilot", "QuickBooks", "YNAB", "뱅크샐러드"] },
+  { id: "C5", title: "되돌릴 수 있으면 토스트와 실행 취소, 없으면 다이얼로그", crit: "제외처럼 되돌릴 수 있는 동작 뒤에는 실행 취소 토스트가 뜨고, 다이얼로그는 되돌릴 수 없는 동작에만 나와요.", srcs: ["Apple", "Material", "당근 SEED", "NN/g"] },
+  { id: "C6", title: "권한은 필요한 순간에, 이유와 거절 결과를 함께 알리고 요청해요", crit: "첫 실행에 권한 요청이 없고, 권한 화면에 무엇을 읽는지, 무엇을 읽지 않는지, 거절하면 어떻게 되는지가 있어요.", srcs: ["토스 완료율 49.6%", "당근 필수와 선택 표시", "KB모임통장", "Android", "Apple"] },
+  { id: "C7", title: "할 일은 위에, 끝난 일은 접어서 0건을 목표로 해요", crit: "확인이 필요한 건수가 첫 화면에 보이고, 처리가 끝난 항목은 접혀 있으며, 0건이면 완료 상태가 보여요.", srcs: ["Copilot", "카카오페이 정산하기", "YNAB"] },
+  { id: "C8", title: "사람 이름과 금액이 첫 줄이고 금액은 끝까지 표기해요", crit: "목록 행의 첫 줄이 이름과 금액이고, 금액은 5,000원처럼 쉼표와 원을 붙여 끝까지 써요.", srcs: ["당근페이 송금 개편", "카카오페이", "Monzo"] },
+  { id: "C9", title: "상태는 정직하게 말하고, 모르면 모른다고 해요", crit: "수집이 멈췄을 때 입금이 없다고 말하지 않고, 마지막 수집 시각과 다시 켜는 방법을 함께 보여줘요.", srcs: ["Wise 상태 문구", "토스 결과 화면", "당근 SEED", "PRD 6장"] },
+  { id: "C10", title: "납부 요청은 채워진 초안에서 시작하고 보내기 전에 확인해요", crit: "요청 메시지가 금액과 기간이 채워진 초안으로 열리고, 보내기 직전에 받는 사람과 금액을 다시 보여줘요.", srcs: ["카카오페이 최종확인", "당근 AI 초안", "KB 초대 카드"] },
+  { id: "C11", title: "사용자의 말로 행동 중심으로 쓰고, 버튼은 누른 결과를 말해요", crit: "매칭, 파싱 같은 내부 용어가 없고, 버튼이 확인 대신 결과 보기처럼 누른 뒤의 결과를 말해요.", srcs: ["토스 8가지 라이팅 원칙", "당근 SEED Writing", "삼성 UX 라이팅"] },
+  { id: "C12", title: "플랫폼 기본 기준을 지켜요", crit: "터치 영역 48px, 글자 200% 확대, safe area, 시트는 한 번에 하나, Android 시스템 뒤로 가기에 시트가 먼저 닫혀요.", srcs: ["Apple HIG", "Android", "당근 SEED"] }
+];
+const CARDS = [
+  { id: "T1", src: "toss", official: false, title: "계좌 추천과 근거 한 줄", imgs: ["toss-11-byline-account-recommend.jpg"], why: "\"혹시 이 계좌가 송윤아님의 계좌인가요?\"라고 묻고, 바로 아래에 \"이전에 송윤아 이름으로 송금한 적이 있어요\"라는 근거를 붙여요. 엔빵 확인 대기와 거의 같은 구조예요.", p: ["C2"], where: "거래 확인 대기", origin: "바이라인네트워크, 토스 제공 이미지", url: "https://byline.network/2021/09/01-45/" },
+  { id: "T2", src: "toss", official: true, title: "\"얼마를 갚을까요?\" 바텀시트", imgs: ["toss-03-wp-focus-key-message.jpg"], why: "선택지마다 붙어 있던 긴 설명을 지우고 두 줄만 남겼어요. 지금 고를 것만 보여줘요.", p: ["C1", "C11"], where: "확인 대기의 확정, 다른 정산 선택, 제외 시트", origin: "토스 8가지 라이팅 원칙", url: "https://toss.tech/article/8-writing-principles-of-toss" },
+  { id: "T3", src: "toss", official: true, title: "겁주지 않는 나가기 다이얼로그", imgs: ["toss-04-wp-suggest-over-force.jpg"], why: "\"지금 그만두면 받을 수 없어요\"를 \"다음에 할까요?\"로 바꾸고, 왼쪽 버튼을 \"닫기\"로 했어요.", p: ["C11"], where: "자동화 끄기, 정산 반영 취소", origin: "토스 8가지 라이팅 원칙", url: "https://toss.tech/article/8-writing-principles-of-toss" },
+  { id: "T4", src: "toss", official: true, title: "다음 화면을 예측할 수 있는 행 문구", imgs: ["toss-01-wp-predictable-hint.jpg"], why: "\"다른 곳에서 후불결제 하기\"를 실제 동작에 맞춰 \"내가 쓰는 브랜드 신청하기\"로 바꿨어요.", p: ["C11"], where: "자동화 설정의 지원 앱 목록, 납부 요청 버튼", origin: "토스 8가지 라이팅 원칙", url: "https://toss.tech/article/8-writing-principles-of-toss" },
+  { id: "T5", src: "toss", official: true, title: "반복되는 빈 문장 덜어내기", imgs: ["toss-02-wp-remove-empty.jpg"], why: "카드마다 반복되던 설명 문장을 덜어낸 예시예요. 리서치 에이전트가 두 이미지의 차이를 정확히 읽지 못해서 직접 보고 판단해 주세요.", p: ["C11"], where: "그룹 목록, 정산 목록", origin: "토스 8가지 라이팅 원칙", url: "https://toss.tech/article/8-writing-principles-of-toss" },
+  { id: "T6", src: "toss", official: true, title: "감정을 담은 푸시 알림", imgs: ["toss-05-wp-hidden-emotion.jpg", "toss-06-uxw-loan-notification.jpg"], why: "\"대출 잔액이 달라졌어요\"를 \"드디어 대출 끝, 갚느라 고생 많으셨어요!\"로 바꿨어요. 지표가 좋아졌다고 하지만 수치는 공개하지 않았어요.", p: ["C11"], where: "자동 정산 완료 푸시", origin: "토스 라이팅 원칙, UX 라이터 인터뷰", url: "https://toss.im/tossfeed/article/uxwriter-interview" },
+  { id: "T7", src: "toss", official: true, title: "중요한 숫자를 가장 크게", imgs: ["toss-07-ait-consistent-design.jpg"], why: "작게 묻혀 있던 핵심 숫자를 화면에서 가장 큰 글자로 올리고, 장식은 걷어냈어요.", p: ["C8"], where: "그룹 상세 상단 요약", origin: "앱인토스 화면 설계 가이드", url: "https://toss.im/apps-in-toss/blog/mini-app-ux-screen-design-guide" },
+  { id: "T8", src: "toss", official: true, title: "무엇이 끝났는지 말하는 완료 화면", imgs: ["toss-08-ait-steps-and-done.jpg"], why: "\"확인\" 버튼만 있던 화면을 체크 아이콘, \"청소 예약을 마쳤어요\", \"예약 내역 보기\" 버튼으로 바꿨어요.", p: ["C1", "C11"], where: "자동화 설정 완료, 확인 대기를 모두 처리한 뒤", origin: "앱인토스 화면 설계 가이드", url: "https://toss.im/apps-in-toss/blog/mini-app-ux-screen-design-guide" },
+  { id: "T9", src: "toss", official: true, title: "결과 숫자에 의미와 이유 붙이기", imgs: ["toss-09-ait-result-meaning.jpg"], why: "\"72점\"만 보여주던 화면에 \"평균보다 조금 높아요\" 배지와 이유 카드, 다음 행동 버튼을 붙였어요.", p: ["C3", "C9"], where: "거래 및 처리 상세", origin: "앱인토스 화면 설계 가이드", url: "https://toss.im/apps-in-toss/blog/mini-app-ux-screen-design-guide" },
+  { id: "T10", src: "toss", official: true, title: "들어오자마자 동의를 묻지 않기", imgs: ["toss-12-ait-consent-timing.jpg"], why: "진입 즉시 로그인을 요구했을 때 완료율이 49.6%였어요. 동의 시트 대신 지도와 가격을 먼저 보여줘요.", p: ["C6"], where: "자동화 설정", origin: "앱인토스 블로그", url: "https://toss.im/apps-in-toss/blog/mini-app-login-notification-timing" },
+  { id: "T11", src: "toss", official: true, title: "모임 정산 금액 입력", imgs: ["toss-10-tossbank-group-settle-input.jpg"], why: "질문형 제목, 큰 금액 입력, \"최근 소비 내역 참고하기\" 칩, 미리 채워진 카테고리와 결제일로 입력할 일을 줄였어요.", p: ["C10", "C1"], where: "그룹 상세 및 정산의 수동 정산", origin: "토스뱅크 아티클", url: "https://www.tossbank.com/articles/34967" },
+
+  { id: "D1", src: "daangn", official: true, title: "당근페이 홈의 진행중인 거래", imgs: ["daangn-appstore-daangnpay-home.jpg"], why: "거래 종류와 상태, 모임 이름, 굵은 금액, \"자세히\" 버튼 하나가 한 행에 있어요. \"받을 돈\"처럼 사용자 입장에서 말해요.", p: ["C7", "C8"], where: "그룹 상세 및 정산, 거래 확인 대기", origin: "당근 App Store 스크린샷", url: "https://apps.apple.com/kr/app/id1018769995" },
+  { id: "D2", src: "daangn", official: true, title: "예금주 이름을 드러낸 송금 개편", imgs: ["daangn-blog-pay-recent-transfer-name.jpg"], why: "\"어디로 보낼까요?\" 질문 아래 첫 줄에 사람 이름, 둘째 줄에 은행과 계좌를 뒀어요. 이름을 잘 보이게 바꾸자 전환율이 올랐어요.", p: ["C8", "C2"], where: "다른 정산 선택 시트", origin: "당근 PD 인턴 블로그", url: "https://careers.daangn.com/" },
+  { id: "D3", src: "daangn", official: true, title: "질문형 단계와 AI 초안", imgs: ["daangn-blog-alba-kidscare-question-flow.jpg"], why: "빈 입력창 대신 칩으로 고르고 마지막에 고칠 수 있는 초안을 줘요. 작성 시간이 78% 줄었어요.", p: ["C10"], where: "납부 요청 메시지 만들기", origin: "당근 신입 PD 블로그", url: "https://careers.daangn.com/" },
+  { id: "D4", src: "daangn", official: true, title: "되돌릴 수 없는 일만 묻는 다이얼로그", imgs: ["daangn-seed-color-role-role-critical-2.jpg"], why: "\"모임을 삭제할까요?\" 제목에 무엇을 잃는지 한 문장으로 말하고, 위험 색은 실행 버튼에만 써요.", p: ["C5"], where: "정산 반영 취소, 별칭 삭제", origin: "SEED Color Roles", url: "https://seed-design.io/" },
+  { id: "D5", src: "daangn", official: true, title: "그만두기와 주요 버튼 3:7", imgs: ["daangn-seed-action-button-guidelines-multiple-layout-usage-1.jpg"], why: "\"초기화\"는 약하게, \"적용하기\"는 강하게 두고 폭을 3:7로 나눴어요. 브랜드 색 없이도 위계가 보여요.", p: ["C1"], where: "확인 대기 카드의 제외와 확정", origin: "SEED Action Button", url: "https://seed-design.io/" },
+  { id: "D6", src: "daangn", official: true, title: "버튼 강조 단계", imgs: ["daangn-seed-action-button-guidelines-hierarchy-1.jpg"], why: "강조를 높음, 중간, 낮음 세 단계로 나누고 가장 강한 버튼은 화면에 하나만 둬요.", p: ["C1"], where: "모든 화면", origin: "SEED Action Button", url: "https://seed-design.io/" },
+  { id: "D7", src: "daangn", official: true, title: "브랜드 색은 핵심 행동에만", imgs: ["daangn-seed-action-button-guidelines-brand-color-usage-1.jpg"], why: "브랜드 색은 단골맺기, 글쓰기처럼 서비스의 핵심 행동에만 쓰고, 나머지 버튼은 무채색을 써요.", p: ["C1"], where: "모든 화면", origin: "SEED Action Button", url: "https://seed-design.io/" },
+  { id: "D8", src: "daangn", official: true, title: "아이콘과 한 줄 정보 목록", imgs: ["daangn-seed-usage-best-practices-informative-list.jpg"], why: "16px 아이콘 뒤에 정보 한 줄, 보조 정보는 흐리게, 필요한 줄에만 \"복사\"가 있어요.", p: ["C3"], where: "거래 및 처리 상세의 금액, 시각, 표시명, 근거", origin: "SEED Iconography", url: "https://seed-design.io/" },
+  { id: "D9", src: "daangn", official: true, title: "프로필 신뢰 정보 개편 전과 후", imgs: ["daangn-seed-evolved-10.jpg", "daangn-seed-evolved-11.jpg"], why: "흩어져 있던 인증 정보를 아이콘 목록으로 모으고, 값은 왼쪽, 근거는 오른쪽에 흐리게 뒀어요. 예: 36명 중 36명 만족.", p: ["C3"], where: "추천 근거, 자동 반영 근거", origin: "SEED 업데이트 글", url: "https://seed-design.io/updates/how-seed-evolved" },
+  { id: "D10", src: "daangn", official: true, title: "같은 순서로 읽히는 피드 목록", imgs: ["daangn-appstore-feed-list.jpg"], why: "필터 칩 아래 모든 행이 같은 순서로 정보를 보여주고 가격만 굵게 강조해요.", p: ["C8"], where: "그룹원 목록, 확인 대기 필터", origin: "당근 App Store 스크린샷", url: "https://apps.apple.com/kr/app/id1018769995" },
+  { id: "D11", src: "daangn", official: true, title: "권한마다 필수와 선택, 이유, 거절 결과", imgs: [], text: "텍스트 사례예요. \"최소한의 디바이스 권한\"을 쓴다고 먼저 밝히고, 권한마다 [필수] 또는 [선택], 필요한 이유, 거절했을 때의 결과를 적어요.", why: "예: \"동의하지 않는 경우에는 알림이 울리지 않아요\". 선택 권한은 거절해도 서비스를 쓸 수 있다고 알려요.", p: ["C6"], where: "자동화 설정", origin: "당근 App Store 설명", url: "https://apps.apple.com/kr/app/id1018769995" },
+
+  { id: "K1", src: "kr", official: false, title: "카카오페이 미정산 탭과 재알림", imgs: ["kr-fintech-kakaopay-settle-detail-unpaid.jpg"], why: "\"미정산 2 / 정산완료 1\" 탭 아래 합계가 있고, 미납 행마다 종 아이콘으로 바로 요청해요. 재알림 전에 \"입금된 내용이 없는지 확인해 주세요\"라고 물어요.", p: ["C7", "C10"], where: "그룹 상세 및 정산, 납부 요청", origin: "사용법 글의 실제 화면 캡처, 2023년", url: "https://www.ajd.co.kr/" },
+  { id: "K2", src: "kr", official: false, title: "카카오페이 정산완료 목록과 완료 시각", imgs: ["kr-fintech-kakaopay-settle-remind-popup.jpg"], why: "\"17,000원 받기 완료!\" 카드에서 정산 현황으로 이어지고, 완료 행마다 처리 시각이 적혀 있어요.", p: ["C7", "C9"], where: "거래 및 처리 상세, 완료 푸시", origin: "사용법 글의 실제 화면 캡처, 2023년", url: "https://www.ajd.co.kr/" },
+  { id: "K3", src: "kr", official: false, title: "카카오페이 요청 전 최종확인", imgs: ["kr-fintech-kakaopay-settle-remind-setting.jpg"], why: "확인을 누르면 \"최종확인 총 51,000원\" 바텀시트가 떠서 사람별 금액을 다시 보여준 뒤 요청해요.", p: ["C10", "C8"], where: "납부 요청 메시지", origin: "사용법 글의 실제 화면 캡처, 2023년", url: "https://www.ajd.co.kr/" },
+  { id: "K4", src: "kr", official: true, title: "KB모임통장 가입 단계와 공유 범위", imgs: ["kr-fintech-kb-secretary-01.jpg", "kr-fintech-kb-secretary-02.jpg", "kr-fintech-kb-secretary-03.jpg", "kr-fintech-kb-secretary-04.jpg", "kr-fintech-kb-secretary-05.jpg", "kr-fintech-kb-secretary-06.jpg"], why: "단계 표시, 전체 동의, 필수 항목 3개가 있고, \"가입한 이후부터\" 공유된다고 범위를 한 문장으로 말해요. 완료 화면에는 다음 행동 버튼이 두 개 있어요.", p: ["C6", "C1"], where: "자동화 설정", origin: "KB Think", url: "https://kbthink.com/life/daily/gathering-account.html" },
+  { id: "K5", src: "kr", official: true, title: "KB 카카오톡 초대 카드", imgs: ["kr-fintech-kb-member-web-02-1.jpg"], why: "앱이 없어도 \"모바일웹으로 참여\" 버튼으로 바로 참여해요. 가입하지 않은 그룹원에게 보낼 메시지의 참고가 돼요.", p: ["C10"], where: "납부 요청 메시지", origin: "KB Think", url: "https://kbthink.com/life/daily/gathering-account.html" },
+  { id: "K6", src: "kr", official: true, title: "뱅크샐러드 자동 분류 편집", imgs: ["kr-fintech-banksalad-ledger-img1.jpg"], why: "수입, 지출, 이체로 자동 분류하되 언제든 고치거나 지울 수 있어요. 거래 한 건을 확인하는 화면은 찾지 못했어요.", p: ["C4"], where: "거래 확인 대기", origin: "뱅크샐러드 아티클", url: "https://www.banksalad.com/" },
+  { id: "K7", src: "kr", official: true, title: "뱅크샐러드 예산과 고정지출", imgs: ["kr-fintech-banksalad-ledger-img2.jpg"], why: "항목마다 남은 금액이 오른쪽에 크게 있고, 고정지출은 날짜별로 묶어 금액을 끝까지 표기해요.", p: ["C8"], where: "그룹 상세 및 정산", origin: "뱅크샐러드 아티클", url: "https://www.banksalad.com/" },
+  { id: "K8", src: "kr", official: false, title: "카카오뱅크 모임통장 회비 관리", imgs: [], text: "텍스트 사례예요. 화면 캡처는 구하지 못했어요.", why: "회비 규칙에 금액과 납부일만 정하면 알림이 자동으로 가요. 미입금 탭에서 여러 명을 골라 한 번에 요청해요.", p: ["C7", "C10"], where: "그룹 상세 및 정산, 납부 요청", origin: "기사", url: "https://news.tf.co.kr/read/ogmeta/1994958.htm" },
+
+  { id: "G1", src: "global", official: true, title: "Copilot 검토 카드", imgs: ["global-09-copilot-intelligence.jpg"], why: "검토할 거래 한 건을 큰 금액과 함께 보여주고, 제외와 검토를 같은 줄에 둬요. 틀리면 상위 두 후보를 맨 앞에 보여줘요.", p: ["C2", "C7"], where: "거래 확인 대기", origin: "Copilot Money", url: "https://www.copilot.money/dispatch/copilot-intelligence" },
+  { id: "G2", src: "global", official: true, title: "Monzo 공유 탭", imgs: ["global-07-monzo-shared-tab.jpg", "global-08-monzo-shared-tab-add-payment.jpg"], why: "상단에 사람별 잔액, 아래에 결제 목록, 하단에 요약과 버튼 하나가 있어요. 다만 색으로만 상태를 나누는 점은 피해야 해요.", p: ["C8"], where: "그룹 상세 및 정산", origin: "Monzo 블로그, 2018년", url: "https://monzo.com/blog/2018/12/13/shared-tabs" },
+  { id: "G3", src: "global", official: true, title: "Material 스낵바와 실행 취소", imgs: ["global-05-m3-snackbar-anatomy.jpg"], why: "한 줄 문구와 액션 하나로 끝나요. 제외 직후 \"실행 취소\"에 바로 쓸 수 있어요.", p: ["C5"], where: "거래 확인 대기", origin: "Material Components", url: "https://github.com/material-components/material-components-android/blob/master/docs/components/Snackbar.md" },
+  { id: "G4", src: "global", official: true, title: "Material 모달 바텀시트", imgs: ["global-06-m3-bottomsheet-modal.jpg"], why: "손잡이와 어두운 배경 위에 뜨는 시트예요. 손잡이를 둘지는 당근 SEED와 의견이 달라요.", p: ["C12"], where: "다른 정산 선택 시트", origin: "Material Components", url: "https://github.com/material-components/material-components-android/blob/master/docs/components/BottomSheet.md" },
+  { id: "G5", src: "global", official: true, title: "Android 제스처 영역", imgs: ["global-04-android-system-gesture-insets.jpg"], why: "화면 가장자리의 시스템 제스처 영역을 표시한 그림이에요. 스와이프 카드가 피해야 할 자리가 보여요.", p: ["C12"], where: "모든 화면", origin: "Android 개발자 문서", url: "https://developer.android.com/develop/ui/views/layout/edge-to-edge" },
+  { id: "G6", src: "global", official: true, title: "YNAB 검토와 매칭 해제", imgs: [], text: "텍스트 사례예요. 새 거래 배너, 카드 모드 스와이프 승인, 목록 모드 일괄 처리, 매칭 상세 안의 매칭 해제가 있어요.", why: "건수에 맞게 카드와 목록을 고를 수 있고, 자동 매칭을 상세 화면에서 풀 수 있어요.", p: ["C4", "C7"], where: "거래 확인 대기, 거래 및 처리 상세", origin: "YNAB 도움말", url: "https://support.ynab.com/en_us/approving-and-matching-transactions-a-guide-ByYNZaQ1i.md" },
+  { id: "G7", src: "global", official: true, title: "QuickBooks 실행 취소 후 검토 목록 복귀", imgs: [], text: "텍스트 사례예요. 검토 전 탭과 분류 완료 탭이 나뉘어 있어요.", why: "매칭을 취소하면 거래가 검토 목록으로 돌아가요. 되돌려도 데이터가 사라지지 않아요.", p: ["C4"], where: "그룹 상세 및 정산, 거래 확인 대기", origin: "QuickBooks 도움말", url: "https://quickbooks.intuit.com/learn-support/en-sg/bank-registers/unmatch-or-move-bank-transactions-after-reviewing-them/00/381264" },
+  { id: "G8", src: "global", official: true, title: "Wise 상태 문구표", imgs: [], text: "텍스트 사례예요. 내부 상태마다 고객에게 보여줄 문구를 정해 뒀어요.", why: "\"상태를 알 수 없음\"처럼 모르는 상태까지 이름을 붙여 정직하게 말해요.", p: ["C9"], where: "자동화 상태, 거래 및 처리 상세", origin: "Wise 개발 문서", url: "https://docs.wise.com/guides/product/send-money/tracking/transfer-statuses" },
+  { id: "G9", src: "global", official: true, title: "Android 특별 권한 흐름", imgs: [], text: "텍스트 사례예요. 앱 안에서 목적 설명, 설정 화면 이동, 돌아오면 상태 재확인, 거절하면 기능 축소 순서예요.", why: "앱을 나갔다 돌아오는 흐름까지 설계하게 해줘요. 알림 접근 권한이 바로 이 특별 권한이에요.", p: ["C6"], where: "자동화 설정 Android", origin: "Android 개발자 문서", url: "https://developer.android.com/training/permissions/requesting-special" }
+];
+
+const VERDICTS = [["good", "좋아요"], ["hold", "애매해요"], ["bad", "별로예요"]];
+const state = {};            // id -> { verdict, note }
+const filters = { status: "all", source: "all", principle: null };
+let db = null, store = null;
+const writeChains = {};      // id -> promise, one write at a time per doc
+
+const $ = (s) => document.querySelector(s);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (v !== undefined && v !== null) n.setAttribute(k, v);
+  }
+  for (const c of kids) if (c) n.append(c);
+  return n;
+}
+
+function verdictControl(id, label) {
+  const g = el("div", { class: "verdict", role: "group", "aria-label": label + " 판정" });
+  for (const [v, t] of VERDICTS) {
+    const b = el("button", { type: "button", "data-v": v, "data-id": id, "aria-pressed": "false", text: t });
+    b.addEventListener("click", () => setVerdict(id, v));
+    g.append(b);
+  }
+  return g;
+}
+function noteField(id, label) {
+  const t = el("textarea", { class: "note", id: "note-" + id, "data-id": id, rows: "1", placeholder: "이유나 덧붙일 말이 있으면 적어 주세요", "aria-label": label + " 메모" });
+  bindNote(t);
+  return t;
+}
+function bindNote(t) {
+  let timer = null;
+  const id = t.dataset.id;
+  const commit = () => { clearTimeout(timer); timer = null; const val = t.value; if ((state[id]?.note || "") !== val) save(id, { note: val }); };
+  t.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(commit, 900); });
+  t.addEventListener("blur", commit);
+}
+
+function renderPrinciples() {
+  const box = $("#plist");
+  for (const p of PRINCIPLES) {
+    const n = CARDS.filter((c) => c.p.includes(p.id)).length;
+    const show = el("button", { type: "button", class: "linkbtn", text: "관련 카드 " + n + "장 보기" });
+    show.addEventListener("click", () => { filters.principle = p.id; applyFilters(); $("#cTitle").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+    const srcs = el("div", { class: "srcs" });
+    for (const s of p.srcs) srcs.append(el("span", { text: s }));
+    const crit = el("p", { class: "pcrit" }, el("b", { text: "확인 기준 " }), document.createTextNode(p.crit));
+    const row = el("article", { class: "prow", "data-id": p.id },
+      el("div", { class: "pid", text: p.id }),
+      el("div", { class: "pbody" }, el("h3", { text: p.title }), crit, srcs, show),
+      el("div", { class: "pside" }, verdictControl(p.id, p.id), noteField(p.id, p.id)));
+    box.append(row);
+  }
+}
+
+function renderCards() {
+  const grid = $("#grid");
+  for (const c of CARDS) {
+    let media;
+    if (c.imgs.length) {
+      media = el("button", { type: "button", class: "thumb", "aria-label": c.title + " 이미지 크게 보기" },
+        el("img", { src: "img/" + c.imgs[0], alt: c.title, loading: "lazy" }),
+        c.imgs.length > 1 ? el("span", { class: "count", text: c.imgs.length + "장" }) : null);
+      media.addEventListener("click", () => openLightbox(c, 0));
+    } else {
+      media = el("div", { class: "textonly", text: c.text });
+    }
+    const meta = el("div", { class: "cmeta" },
+      el("span", { class: "tag" + (c.official ? " official" : ""), text: c.official ? "공식" : "2차" }),
+      el("span", { text: SOURCES[c.src] }),
+      el("span", { text: c.id }),
+      el("span", { text: c.p.join(", ") }));
+    const link = el("a", { href: c.url, target: "_blank", rel: "noopener noreferrer", text: "출처: " + c.origin });
+    const card = el("article", { class: "card", "data-id": c.id },
+      media,
+      el("div", { class: "cbody" }, meta, el("h3", { text: c.title }), el("p", { class: "why", text: c.why }),
+        el("p", { class: "where", text: "엔빵 화면: " + c.where }), el("p", { class: "src" }, link),
+        el("div", { class: "cfoot" }, verdictControl(c.id, c.title), noteField(c.id, c.title))));
+    grid.append(card);
+  }
+}
+
+function chip(group, value, label) {
+  const b = el("button", { type: "button", class: "chip", "aria-pressed": "false", "data-value": value, text: label });
+  b.addEventListener("click", () => { filters[group] = value; applyFilters(); });
+  return b;
+}
+function renderFilters() {
+  const s = $("#fStatus");
+  [["all", "전체"], ["todo", "아직 안 봤어요"], ["good", "좋아요"], ["hold", "애매해요"], ["bad", "별로예요"]].forEach(([v, t]) => s.append(chip("status", v, t)));
+  const o = $("#fSource");
+  [["all", "전체"], ...Object.entries(SOURCES)].forEach(([v, t]) => o.append(chip("source", v, t)));
+}
+
+function matchesStatus(id) {
+  const v = state[id]?.verdict || null;
+  if (filters.status === "all") return true;
+  if (filters.status === "todo") return !v;
+  return v === filters.status;
+}
+function applyFilters() {
+  document.querySelectorAll("#fStatus .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === filters.status)));
+  document.querySelectorAll("#fSource .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === filters.source)));
+  const fp = $("#fPrinciple");
+  fp.querySelectorAll(".chip").forEach((b) => b.remove());
+  fp.hidden = !filters.principle;
+  if (filters.principle) {
+    const p = PRINCIPLES.find((x) => x.id === filters.principle);
+    const b = el("button", { type: "button", class: "chip clear", "aria-pressed": "true", text: p.id + " " + p.title + "  해제" });
+    b.addEventListener("click", () => { filters.principle = null; applyFilters(); });
+    fp.append(b);
+  }
+  document.querySelectorAll(".prow").forEach((r) => { r.hidden = !matchesStatus(r.dataset.id) || (filters.principle && r.dataset.id !== filters.principle); });
+  let shown = 0;
+  document.querySelectorAll(".card").forEach((n) => {
+    const c = CARDS.find((x) => x.id === n.dataset.id);
+    const ok = matchesStatus(c.id) && (filters.source === "all" || c.src === filters.source) && (!filters.principle || c.p.includes(filters.principle));
+    n.hidden = !ok; if (ok) shown++;
+  });
+  $("#gridEmpty").hidden = shown > 0;
+}
+
+function paint(id) {
+  const v = state[id]?.verdict || null;
+  document.querySelectorAll('.verdict button[data-id="' + id + '"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (card) { if (v) card.dataset.v = v; else delete card.dataset.v; }
+  const t = document.getElementById("note-" + id);
+  if (t && document.activeElement !== t) t.value = state[id]?.note || "";
+}
+function paintCounts() {
+  const ids = [...PRINCIPLES.map((p) => p.id), ...CARDS.map((c) => c.id)];
+  const n = { good: 0, hold: 0, bad: 0 };
+  ids.forEach((id) => { const v = state[id]?.verdict; if (v) n[v]++; });
+  const done = n.good + n.hold + n.bad;
+  $("#totalCount").textContent = ids.length; $("#doneCount").textContent = done;
+  $("#goodCount").textContent = n.good; $("#holdCount").textContent = n.hold; $("#badCount").textContent = n.bad;
+  $("#mGood").style.width = (n.good / ids.length * 100) + "%";
+  $("#mHold").style.width = (n.hold / ids.length * 100) + "%";
+  $("#mBad").style.width = (n.bad / ids.length * 100) + "%";
+}
+
+function setVerdict(id, v) {
+  const next = state[id]?.verdict === v ? null : v;   // 같은 버튼을 다시 누르면 판정을 지워요
+  save(id, { verdict: next });
+}
+let pending = 0;
+function setSave(text) { $("#saveState").textContent = text; }
+function save(id, patch) {
+  state[id] = { verdict: null, note: "", ...state[id], ...patch };
+  paint(id); paintCounts();
+  if (filters.status !== "all") applyFilters();
+  if (!store) { setSave("저장 공간에 연결되지 않아 이 화면에만 남아 있어요"); return; }
+  const body = { verdict: state[id].verdict, note: state[id].note || "", updatedAt: new Date().toISOString() };
+  pending++; setSave("저장하는 중이에요");
+  writeChains[id] = (writeChains[id] || Promise.resolve()).then(() => store.doc(id).set(body)).then(() => {
+    pending--; if (!pending) setSave("모두 저장했어요");
+  }).catch(() => { pending--; setSave("저장하지 못했어요. 잠시 뒤 다시 눌러 주세요"); });
+}
+
+// 이미지 크게 보기
+let lb = { card: null, i: 0 };
+function openLightbox(card, i) {
+  lb = { card, i };
+  showLb();
+  const d = $("#lb"); if (!d.open) d.showModal();
+}
+function showLb() {
+  const { card, i } = lb;
+  $("#lbTitle").textContent = card.title;
+  $("#lbImg").src = "img/" + card.imgs[i];
+  $("#lbImg").alt = card.title + " " + (i + 1) + "번째 이미지";
+  const many = card.imgs.length > 1;
+  $("#lbPrev").hidden = !many; $("#lbNext").hidden = !many; $("#lbPos").hidden = !many;
+  $("#lbPos").textContent = (i + 1) + " / " + card.imgs.length;
+}
+$("#lbPrev").addEventListener("click", () => { lb.i = (lb.i - 1 + lb.card.imgs.length) % lb.card.imgs.length; showLb(); });
+$("#lbNext").addEventListener("click", () => { lb.i = (lb.i + 1) % lb.card.imgs.length; showLb(); });
+$("#lbClose").addEventListener("click", () => $("#lb").close());
+$("#lb").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("#lb").open || lb.card.imgs.length < 2) return;
+  if (e.key === "ArrowRight") $("#lbNext").click();
+  if (e.key === "ArrowLeft") $("#lbPrev").click();
+});
+
+renderFilters(); renderPrinciples(); renderCards(); bindNote($("#note-general"));
+applyFilters(); paintCounts();
+
+(async () => {
+  try { db = await window.claude?.use?.("db"); } catch { db = null; }
+  if (!db) {
+    setSave("저장 공간에 연결되지 않았어요");
+    const n = $("#notice"); n.hidden = false;
+    n.textContent = "지금은 표시한 내용이 저장되지 않아요. claude.ai에 로그인한 상태로 이 페이지를 열어 주세요.";
+    return;
+  }
+  store = db.collection("reviews");
+  const timer = setTimeout(() => setSave("저장 공간 응답이 늦어요. 표시는 계속할 수 있어요"), 10000);
+  store.onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    for (const d of snap.docs) {
+      const data = d.data() || {};
+      const local = state[d.id];
+      state[d.id] = { verdict: typeof data.verdict === "string" ? data.verdict : null, note: typeof data.note === "string" ? data.note : "" };
+      const t = document.getElementById("note-" + d.id);
+      if (t && document.activeElement === t && local) state[d.id].note = local.note;
+      paint(d.id);
+    }
+    paintCounts(); applyFilters();
+    if (!pending) setSave(snap.metadata.fromCache ? "저장된 내용을 불러오는 중이에요" : "모두 저장했어요");
+  }, () => { clearTimeout(timer); setSave("저장 공간과 연결이 끊겼어요. 페이지를 다시 열어 주세요"); });
+})();
+</script>

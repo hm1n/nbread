@@ -1,0 +1,7 @@
+# 외부에서 받은 레퍼런스 이미지와 원본 텍스트는 저작권 때문에 커밋하지 않아요
+*/img/
+global/raw/
+review-page/img/
+# Notion 원문 사본은 원본이 Notion에 있어요
+prd.md
+tech-design.md

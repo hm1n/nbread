@@ -1,0 +1,423 @@
+<title>엔빵 v2 브랜드 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 레이아웃: v1 출발점 → 메인 색 3안 → 로고 3안 → 워드마크 → 정할 것. 각 안은 같은 틀의 카드로 나란히 비교해요. */
+:root {
+  --bg: #F6F6F4; --surface: #FFFFFF; --fg: #1A1918; --muted: #615E5A; --subtle: #8F8B86; --line: #E3E1DD; --weak: #EFEEEB;
+  --screen: #FFFFFF; --screen-fg: #191B1F; --screen-muted: #6B6862; --screen-weak: #F1F0ED;
+  --pos-bg: #E3F4EA; --pos-fg: #1C7A4B; --info-bg: #E5EDFB; --info-fg: #2B5FB8; --bad-fg: #C23A30;
+  /* 3안 공통 표기용 */
+  --b500: #F7901F; --b600: #E26D0A; --b700: #B85407; --b100: #FFEFD3;
+  --font-ui: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-round: "Jua", "Noto Sans KR", sans-serif;
+  --font-clean: "Gothic A1", "Noto Sans KR", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121212; --surface: #1B1B1A; --fg: #EDECEA; --muted: #A9A6A1; --subtle: #7D7A75; --line: #2D2C2A; --weak: #262524;
+  --screen: #191C20; --screen-fg: #ECEEF1; --screen-muted: #A9B0BA; --screen-weak: #2A2E34;
+  --pos-bg: #15291F; --pos-fg: #5CC994; --info-bg: #1A2640; --info-fg: #8FB2F2; --bad-fg: #F08A80;
+  --b100: #3A2612; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121212; --surface: #1B1B1A; --fg: #EDECEA; --muted: #A9A6A1; --subtle: #7D7A75; --line: #2D2C2A; --weak: #262524;
+  --screen: #191C20; --screen-fg: #ECEEF1; --screen-muted: #A9B0BA; --screen-weak: #2A2E34;
+  --pos-bg: #15291F; --pos-fg: #5CC994; --info-bg: #1A2640; --info-fg: #8FB2F2; --bad-fg: #F08A80;
+  --b100: #3A2612; color-scheme: dark }
+
+/* 색 3안. 같은 이름의 토큰을 안마다 다르게 채워요 */
+.dir-b { --solid: #E26D0A; --on-solid: #FFFFFF; --fgb: #B85407; --logo: #F7901F; --logo-in: #FFEFD3; }
+.dir-a { --solid: #FFC233; --on-solid: #2A1C0B; --fgb: #8A5800; --logo: #FFB627; --logo-in: #FFF3D6; }
+.dir-c { --solid: #3A2A1F; --on-solid: #FFFFFF; --fgb: #3A2A1F; --logo: #F7901F; --logo-in: #FFEFD3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  .dir-b { --fgb: #FFAE5C; --logo-in: #4A2C10; }
+  .dir-a { --fgb: #FFD46B; --logo-in: #43330F; }
+  .dir-c { --solid: #F2E6DA; --on-solid: #2A1C0B; --fgb: #F2E6DA; --logo-in: #4A2C10; } } }
+:root[data-theme="dark"] .dir-b { --fgb: #FFAE5C; --logo-in: #4A2C10; }
+:root[data-theme="dark"] .dir-a { --fgb: #FFD46B; --logo-in: #43330F; }
+:root[data-theme="dark"] .dir-c { --solid: #F2E6DA; --on-solid: #2A1C0B; --fgb: #F2E6DA; --logo-in: #4A2C10; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--info-fg); outline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p, ul { margin: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.num { font-variant-numeric: tabular-nums; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 12px; }
+.top b { font-size: 14px; }
+.seg { display: inline-flex; background: var(--bg); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+
+.intro { padding-block: 56px 8px; display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.intro h1 { font-size: 32px; line-height: 1.25; letter-spacing: -0.025em; }
+.intro p { color: var(--muted); max-width: 64ch; }
+
+section.block { padding-block: 72px 0; display: flex; flex-direction: column; gap: 28px; }
+.bhead { display: flex; flex-direction: column; gap: 8px; }
+.bhead h2 { font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; }
+.bhead p { color: var(--muted); max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; align-items: start; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+
+/* v1 출발점 */
+.v1 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
+.v1-mark { width: 120px; height: 120px; }
+.v1-sw { display: flex; flex-wrap: wrap; gap: 10px; }
+.v1-sw div { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); width: 92px; }
+.v1-sw i { height: 44px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; color: #fff; }
+.keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 32px; }
+.keep h4 { font-size: 15px; margin-bottom: 6px; }
+.keep ul { padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+
+/* 안 카드 */
+.opt-head { display: flex; flex-direction: column; gap: 6px; }
+.opt-head .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.opt-head h3 { font-size: 20px; letter-spacing: -0.02em; }
+.opt-head p { color: var(--muted); font-size: 14px; }
+.rec { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--fg); color: var(--surface); }
+.scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border-radius: 12px; overflow: hidden; }
+.scale i { height: 40px; position: relative; }
+.scale i.key::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: currentColor; }
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; font-size: 13px; }
+.keys div { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: center; }
+.keys b { display: block; width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); }
+.keys code { font-size: 12px; color: var(--muted); }
+.contrast { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.contrast div { display: flex; justify-content: space-between; gap: 12px; }
+.contrast span:first-child { color: var(--muted); }
+.ok { color: var(--pos-fg); font-weight: 600; } .no { color: var(--bad-fg); font-weight: 600; }
+.pc { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.pc p { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
+.pc p b { font-size: 12px; color: var(--muted); font-weight: 600; padding-top: 2px; }
+
+/* 작은 화면 견본 */
+.mini { background: var(--screen); color: var(--screen-fg); border: 1px solid var(--line); border-radius: 24px; padding: 20px 20px 18px; display: flex; flex-direction: column; }
+.mini .bar { display: flex; justify-content: space-between; align-items: center; }
+.mini .lock { display: flex; align-items: center; gap: 6px; font-family: var(--font-round); font-size: 19px; color: var(--screen-fg); }
+.mini .lock svg { width: 24px; height: 24px; color: var(--logo); --sym-in: var(--logo-in); }
+.mini .more { font-size: 13px; font-weight: 600; color: var(--fgb); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.mini .sub { margin-top: 24px; font-size: 14px; color: var(--screen-muted); }
+.mini .big { margin-top: 4px; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
+.mini .big small { font-size: 20px; color: var(--screen-muted); }
+.mini .prog { margin-top: 16px; height: 8px; border-radius: 99px; background: var(--screen-weak); overflow: hidden; }
+.mini .prog i { display: block; width: 50%; height: 100%; background: var(--screen-fg); border-radius: inherit; }
+.mini .row { margin-top: 24px; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.mini .av { width: 36px; height: 36px; border-radius: 50%; background: var(--screen-weak); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--screen-muted); }
+.mini .row b { font-size: 15px; display: block; }
+.mini .row small { font-size: 12px; color: var(--screen-muted); }
+.mini .row .r { text-align: right; font-size: 15px; font-weight: 600; }
+.mini .row .r small { display: block; color: var(--info-fg); font-weight: 500; }
+.mini .cta { margin-top: 24px; display: grid; grid-template-columns: 3fr 7fr; gap: 8px; }
+.mini .cta button { border: 0; min-height: 52px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.mini .cta .weak { background: var(--screen-weak); color: var(--screen-fg); }
+.mini .cta .brand { background: var(--solid); color: var(--on-solid); }
+
+/* 로고 */
+.logo-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.stage { border-radius: 16px; display: grid; place-items: center; aspect-ratio: 1.15; max-width: 100%; }
+.stage.light { background: #FFFFFF; border: 1px solid var(--line); }
+.stage.darkbg { background: #141414; }
+.stage svg { width: 46%; height: auto; }
+.icons { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.icons figure { margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 11px; color: var(--subtle); }
+.appicon { width: 72px; height: 72px; border-radius: 17px; display: grid; place-items: center; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.appicon svg { width: 64%; height: 64%; }
+.appicon.white { background: #fff; }
+.appicon.fill { background: var(--logo); }
+.appicon.fill svg { color: #fff; --sym-in: var(--logo); }
+.ladder { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 14px 16px; border-radius: 12px; background: var(--weak); }
+.ladder svg { color: var(--logo); --sym-in: var(--logo-in); flex: none; }
+.ladder span { font-size: 11px; color: var(--subtle); margin-left: auto; }
+.meaning { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+
+/* 워드마크 */
+.wm { display: flex; flex-direction: column; gap: 20px; }
+.wm-row { display: flex; align-items: center; gap: 14px; padding: 28px 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid var(--line); color: #1F1A14; flex-wrap: wrap; }
+.wm-row.dk { background: #141414; color: #F4F1EC; border-color: #141414; }
+.wm-row svg { width: 56px; height: 56px; color: var(--logo); --sym-in: var(--logo-in); flex: none; }
+.wm-row .t { font-size: 52px; line-height: 1; }
+.wm-row .t.round { font-family: var(--font-round); }
+.wm-row .t.clean { font-family: var(--font-clean); font-weight: 800; letter-spacing: -0.04em; }
+
+.decide ol { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.decide li b { font-weight: 600; }
+.decide li span { color: var(--muted); }
+.foot { padding-block: 64px 80px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .intro { padding-block: 40px 0; } .intro h1 { font-size: 26px; }
+  section.block { padding-block: 56px 0; }
+  .panel { padding: 20px; }
+  .v1 { grid-template-columns: minmax(0, 1fr); }
+  .wm-row .t { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- v1 식빵 실루엣을 그대로 써요. 40 격자 -->
+    <path id="toast" d="M8.95833 1.25C4.01078 1.25 0 5.26079 0 10.2083V10.9873C0 13.4156 0.966135 15.6182 2.53498 17.2317V31.2863C2.53498 35.1983 5.70628 38.3696 9.6183 38.3696H30.6833C34.5954 38.3696 37.7667 35.1983 37.7667 31.2863V16.9058C39.1568 15.3274 40 13.2558 40 10.9873V10.2083C40 5.26078 35.9892 1.25 31.0417 1.25H8.95833Z"/>
+    <mask id="m-split" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+      <rect width="40" height="40" fill="#fff"/>
+      <rect x="12.6" y="0" width="2.4" height="40" fill="#000"/>
+      <rect x="25.1" y="0" width="2.4" height="40" fill="#000"/>
+    </mask>
+    <mask id="m-check" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+      <rect width="40" height="40" fill="#fff"/>
+      <path d="M12.2 22.4l5.6 5.6 10.4-10.8" fill="none" stroke="#000" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <!-- 1안: v1 다듬기. 테두리와 사선 두께를 4.6으로 맞췄어요 -->
+  <symbol id="s-butter" viewBox="0 0 40 40">
+    <use href="#toast" fill="currentColor"/>
+    <path d="M7.4 15.1V31c0 1.2 1 2.2 2.2 2.2h20.9c1.2 0 2.2-1 2.2-2.2V15l1.3-1.5c.6-.7 1-1.6 1-2.6v-.7c0-2.2-1.8-4-4-4H9c-2.2 0-4 1.8-4 4v.8c0 1.1.4 2 1.1 2.8l1.3 1.3z" style="fill:var(--sym-in)"/>
+    <path d="M18.2 13.2l-4.6 4.6M24.6 17l-6 6" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/>
+  </symbol>
+  <!-- 2안: 셋으로 나눈 식빵 -->
+  <symbol id="s-split" viewBox="0 0 40 40"><use href="#toast" fill="currentColor" mask="url(#m-split)"/></symbol>
+  <!-- 3안: 사선 두 개가 체크로 -->
+  <symbol id="s-check" viewBox="0 0 40 40"><use href="#toast" fill="currentColor" mask="url(#m-check)"/></symbol>
+  <!-- v1 원본 -->
+  <symbol id="s-v1" viewBox="0 0 40 40">
+    <use href="#toast" fill="#FFF3DF"/>
+    <path fill-rule="evenodd" d="M7.53498 15.2016V31.2863C7.53498 32.4369 8.46772 33.3696 9.6183 33.3696H30.6833C31.8339 33.3696 32.7667 32.4368 32.7667 31.2863V15.0178L34.0145 13.601C34.6314 12.9007 35 11.9931 35 10.9873V10.2083C35 8.02221 33.2278 6.25 31.0417 6.25H8.95833C6.77221 6.25 5 8.02221 5 10.2083V10.9873C5 12.0621 5.42176 13.0282 6.1198 13.7461L7.53498 15.2016ZM0 10.2083C0 5.26079 4.01078 1.25 8.95833 1.25H31.0417C35.9892 1.25 40 5.26078 40 10.2083V10.9873C40 13.2558 39.1568 15.3274 37.7667 16.9058V31.2863C37.7667 35.1983 34.5954 38.3696 30.6833 38.3696H9.6183C5.70628 38.3696 2.53498 35.1983 2.53498 31.2863V17.2317C0.966135 15.6182 0 13.4156 0 10.9873V10.2083Z" fill="#FFAC39"/>
+    <path d="M21.333 12.0909C22.3093 13.0672 22.3093 14.6502 21.333 15.6265L16.1156 20.8439C15.1393 21.8202 13.5564 21.8202 12.5801 20.8439C11.6038 19.8676 11.6038 18.2846 12.5801 17.3083L17.7975 12.0909C18.7738 11.1146 20.3567 11.1146 21.333 12.0909Z" fill="#FFAC39"/>
+    <path d="M27.8547 16.004C28.831 16.9803 28.831 18.5632 27.8547 19.5395L20.8982 26.496C19.9219 27.4723 18.339 27.4723 17.3627 26.496C16.3864 25.5197 16.3864 23.9368 17.3627 22.9605L24.3192 16.004C25.2955 15.0277 26.8784 15.0277 27.8547 16.004Z" fill="#FFAC39"/>
+  </symbol>
+</svg>
+
+<div class="top"><div class="wrap"><b>엔빵 v2 브랜드 시안</b>
+  <div class="seg" id="theme" role="group" aria-label="테마"><button type="button" data-v="light" aria-pressed="true">라이트</button><button type="button" data-v="dark" aria-pressed="false">다크</button></div>
+</div></div>
+
+<header class="wrap intro">
+  <span class="eyebrow">design/brand 시안 v0.1</span>
+  <h1>메인 색과 로고 시안</h1>
+  <p>v1의 식빵 모양과 따뜻한 주황 톤을 이어 가면서, v2 디자인 시스템 기준인 대비, 브랜드 색 한 곳만 쓰기, 작은 크기에서 읽히는지에 맞게 다듬었어요. 색 3안, 로고 3안이고 각각 추천안을 맨 앞에 뒀어요.</p>
+</header>
+
+<main class="wrap">
+
+  <!-- v1 -->
+  <section class="block" aria-labelledby="s-v1">
+    <div class="bhead"><h2 id="s-v1">v1에서 출발해요</h2><p>v1 로고와 색을 v2 기준으로 다시 재 봤어요. 대비 숫자는 SEED가 쓰는 APCA 값이고, 버튼 글자 기준은 Lc 60이에요.</p></div>
+    <div class="panel">
+      <div class="v1">
+        <svg class="v1-mark" aria-label="v1 로고"><use href="#s-v1"/></svg>
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <div class="v1-sw">
+            <div><i style="background:#FCC659">Lc 29</i><span>primary-500<br><code>#FCC659</code></span></div>
+            <div><i style="background:#FFAC39">Lc 39</i><span>secondary-100<br><code>#FFAC39</code></span></div>
+            <div><i style="background:#FF8204">Lc 53</i><span>secondary-300<br><code>#FF8204</code></span></div>
+          </div>
+          <p style="color:var(--muted);font-size:14px">견본 위 숫자는 흰 글자를 올렸을 때의 대비예요. 세 색 모두 버튼 글자 기준 Lc 60에 못 미쳐요. v1 버튼이 흐려 보였던 이유예요.</p>
+        </div>
+      </div>
+      <div class="keep">
+        <div><h4>가져갈 것</h4><ul><li>식빵 실루엣. "N빵"의 빵을 바로 떠올리게 해요</li><li>노랑에서 주황 사이의 따뜻한 색</li><li>둥글고 친근한 인상</li></ul></div>
+        <div><h4>바꿀 것</h4><ul><li>흰 글자가 읽히지 않는 밝은 색을 버튼에 쓴 것</li><li>노랑과 주황 두 계열이 섞여 쓰인 것</li><li>테두리와 안쪽 두 톤이 16px에서 뭉개지는 것</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 색 -->
+  <section class="block" aria-labelledby="s-color">
+    <div class="bhead"><h2 id="s-color">메인 색 3안</h2><p>세 안 모두 같은 화면에 넣어 봤어요. 브랜드 색은 화면에서 한 곳, 핵심 버튼에만 써요. 진행 막대와 목록은 무채색 그대로예요. 위에서 다크로 바꾸면 다크 값도 볼 수 있어요.</p></div>
+    <div class="grid3">
+
+      <article class="panel dir-b">
+        <div class="opt-head"><div class="row"><span class="rec">추천</span><h3>A안 토스트 앰버</h3></div><p>v1 주황을 한 단계 굽고 진하게 만든 색이에요. 흰 글자가 읽혀요.</p></div>
+        <div class="scale" aria-label="브랜드 스케일 100부터 1000">
+          <i style="background:#FFF8EC"></i><i style="background:#FFEFD3"></i><i style="background:#FFDDA6"></i><i style="background:#FFC56B"></i><i style="background:#FFAB3A"></i><i class="key" style="background:#F7901F;color:#fff"></i><i class="key" style="background:#E26D0A;color:#fff"></i><i class="key" style="background:#B85407;color:#fff"></i><i style="background:#8E4106"></i><i style="background:#5C2A04"></i>
+        </div>
+        <div class="keys">
+          <div><b style="background:#F7901F"></b><span>로고 500<br><code>#F7901F</code></span></div>
+          <div><b style="background:#E26D0A"></b><span>버튼 600<br><code>#E26D0A</code></span></div>
+          <div><b style="background:#B85407"></b><span>글자 700<br><code>#B85407</code></span></div>
+        </div>
+        <div class="mini">
+          <div class="bar"><span class="lock"><svg><use href="#s-check"/></svg>엔빵</span><button type="button" class="more">전체 보기</button></div>
+          <span class="sub">넷플릭스 11월 정산</span><span class="big num">8,500원 <small>받았어요</small></span>
+          <div class="prog"><i></i></div>
+          <div class="row"><span class="av">우</span><span><b>정우진</b><small>11월 25일 입금</small></span><span class="r num">4,250원<small>확인필요</small></span></div>
+          <div class="cta"><button type="button" class="weak">다른 정산</button><button type="button" class="brand">맞아요</button></div>
+        </div>
+        <div class="contrast">
+          <div><span>버튼 흰 글자</span><span class="ok num">Lc 65</span></div>
+          <div><span>흰 바탕 위 브랜드 글자</span><span class="ok num">Lc 73</span></div>
+          <div><span>다크 바탕 위 브랜드 글자</span><span class="ok num">Lc 67</span></div>
+        </div>
+        <div class="pc">
+          <p><b>좋은 점</b><span>v1과 같은 계열이라 기존 사용자가 알아봐요. 토스 파랑, 카카오 노랑과 겹치지 않아요.</span></p>
+          <p><b>주의</b><span>경고 색과 가까워요. 경고는 노란 황토색으로 옮기고 아이콘과 글자를 꼭 함께 써야 해요.</span></p>
+        </div>
+      </article>
+
+      <article class="panel dir-a">
+        <div class="opt-head"><div class="row"><h3>B안 버터 옐로</h3></div><p>v1 primary 노랑을 살리고, 버튼 글자를 짙은 갈색으로 바꿨어요.</p></div>
+        <div class="scale" aria-label="브랜드 스케일 100부터 1000">
+          <i style="background:#FFFAEB"></i><i style="background:#FFF3D6"></i><i style="background:#FFE6A3"></i><i style="background:#FFD670"></i><i class="key" style="background:#FFC233;color:#2A1C0B"></i><i style="background:#F5A900"></i><i style="background:#C98A00"></i><i class="key" style="background:#8A5800;color:#fff"></i><i style="background:#5E3C00"></i><i style="background:#2A1C0B"></i>
+        </div>
+        <div class="keys">
+          <div><b style="background:#FFC233"></b><span>로고와 버튼 400<br><code>#FFC233</code></span></div>
+          <div><b style="background:#8A5800"></b><span>글자 700<br><code>#8A5800</code></span></div>
+          <div><b style="background:#2A1C0B"></b><span>버튼 글자 1000<br><code>#2A1C0B</code></span></div>
+        </div>
+        <div class="mini">
+          <div class="bar"><span class="lock"><svg><use href="#s-check"/></svg>엔빵</span><button type="button" class="more">전체 보기</button></div>
+          <span class="sub">넷플릭스 11월 정산</span><span class="big num">8,500원 <small>받았어요</small></span>
+          <div class="prog"><i></i></div>
+          <div class="row"><span class="av">우</span><span><b>정우진</b><small>11월 25일 입금</small></span><span class="r num">4,250원<small>확인필요</small></span></div>
+          <div class="cta"><button type="button" class="weak">다른 정산</button><button type="button" class="brand">맞아요</button></div>
+        </div>
+        <div class="contrast">
+          <div><span>버튼 갈색 글자</span><span class="ok num">Lc 74</span></div>
+          <div><span>흰 바탕 위 브랜드 글자</span><span class="ok num">Lc 80</span></div>
+          <div><span>버튼에 흰 글자를 쓰면</span><span class="no num">Lc 36</span></div>
+        </div>
+        <div class="pc">
+          <p><b>좋은 점</b><span>v1에 가장 가깝고 가장 밝고 친근해요.</span></p>
+          <p><b>주의</b><span>노란 바탕에 검은 글자는 카카오페이, 카카오뱅크와 같은 조합이에요. 송금과 정산 앱에서는 카카오 서비스로 오해할 수 있어요.</span></p>
+        </div>
+      </article>
+
+      <article class="panel dir-c">
+        <div class="opt-head"><div class="row"><h3>C안 크러스트 브라운</h3></div><p>화면은 짙은 갈색으로 차분하게 두고, 주황은 로고와 그림에만 써요.</p></div>
+        <div class="scale" aria-label="브랜드 스케일 100부터 1000">
+          <i style="background:#F8F3EE"></i><i style="background:#F2E6DA"></i><i style="background:#E2CDB8"></i><i style="background:#C9AA8C"></i><i style="background:#A58565"></i><i style="background:#7E6247"></i><i style="background:#5C4532"></i><i style="background:#4A3627"></i><i class="key" style="background:#3A2A1F;color:#fff"></i><i style="background:#22180F"></i>
+        </div>
+        <div class="keys">
+          <div><b style="background:#3A2A1F"></b><span>버튼과 글자 900<br><code>#3A2A1F</code></span></div>
+          <div><b style="background:#F7901F"></b><span>로고만<br><code>#F7901F</code></span></div>
+        </div>
+        <div class="mini">
+          <div class="bar"><span class="lock"><svg><use href="#s-check"/></svg>엔빵</span><button type="button" class="more">전체 보기</button></div>
+          <span class="sub">넷플릭스 11월 정산</span><span class="big num">8,500원 <small>받았어요</small></span>
+          <div class="prog"><i></i></div>
+          <div class="row"><span class="av">우</span><span><b>정우진</b><small>11월 25일 입금</small></span><span class="r num">4,250원<small>확인필요</small></span></div>
+          <div class="cta"><button type="button" class="weak">다른 정산</button><button type="button" class="brand">맞아요</button></div>
+        </div>
+        <div class="contrast">
+          <div><span>버튼 흰 글자</span><span class="ok num">Lc 103</span></div>
+          <div><span>흰 바탕 위 브랜드 글자</span><span class="ok num">Lc 100</span></div>
+        </div>
+        <div class="pc">
+          <p><b>좋은 점</b><span>대비가 가장 높고 차분해요. 지금 무채색 시스템에 가장 자연스럽게 붙어요.</span></p>
+          <p><b>주의</b><span>앱 안에서는 엔빵다운 색이 거의 보이지 않아요. 짙은 회색 버튼과 구분이 약해요.</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 로고 -->
+  <section class="block dir-b" aria-labelledby="s-logo">
+    <div class="bhead"><h2 id="s-logo">로고 3안</h2><p>세 안 모두 v1 식빵 실루엣을 그대로 쓰고 안쪽만 바꿨어요. 색은 추천 색 A안이에요. 앱 아이콘은 흰 바탕과 색 바탕 두 가지, 크기는 64px부터 16px까지 줄여 봤어요.</p></div>
+    <div class="grid3">
+
+      <article class="panel">
+        <div class="opt-head"><div class="row"><span class="rec">추천</span><h3>1안 확인 토스트</h3></div><p>v1의 사선 두 개를 이어서 체크로 만들었어요.</p></div>
+        <div class="logo-stage">
+          <div class="stage light"><svg style="color:var(--logo)" aria-label="1안 로고"><use href="#s-check"/></svg></div>
+          <div class="stage darkbg"><svg style="color:var(--logo)" aria-hidden="true"><use href="#s-check"/></svg></div>
+        </div>
+        <div class="icons">
+          <figure><div class="appicon white"><svg style="color:var(--logo)"><use href="#s-check"/></svg></div><figcaption>흰 바탕</figcaption></figure>
+          <figure><div class="appicon fill"><svg><use href="#s-check"/></svg></div><figcaption>색 바탕</figcaption></figure>
+        </div>
+        <div class="ladder"><svg width="64" height="64"><use href="#s-check"/></svg><svg width="40" height="40"><use href="#s-check"/></svg><svg width="24" height="24"><use href="#s-check"/></svg><svg width="16" height="16"><use href="#s-check"/></svg><span>64 40 24 16</span></div>
+        <div class="meaning pc">
+          <p><b>의미</b><span>"입금을 알아서 확인해 줘요". v2의 핵심인 자동 정산을 로고가 말해요. 원칙 P12와 같은 방향이에요.</span></p>
+          <p><b>주의</b><span>앱 안 납부완료 체크 아이콘과 닮았어요. 앱 안 아이콘은 원 안의 체크로 두고, 식빵 모양은 로고에만 써서 구분해요.</span></p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="opt-head"><div class="row"><h3>2안 나눈 토스트</h3></div><p>식빵을 똑같은 세 조각으로 잘랐어요.</p></div>
+        <div class="logo-stage">
+          <div class="stage light"><svg style="color:var(--logo)" aria-label="2안 로고"><use href="#s-split"/></svg></div>
+          <div class="stage darkbg"><svg style="color:var(--logo)" aria-hidden="true"><use href="#s-split"/></svg></div>
+        </div>
+        <div class="icons">
+          <figure><div class="appicon white"><svg style="color:var(--logo)"><use href="#s-split"/></svg></div><figcaption>흰 바탕</figcaption></figure>
+          <figure><div class="appicon fill"><svg><use href="#s-split"/></svg></div><figcaption>색 바탕</figcaption></figure>
+        </div>
+        <div class="ladder"><svg width="64" height="64"><use href="#s-split"/></svg><svg width="40" height="40"><use href="#s-split"/></svg><svg width="24" height="24"><use href="#s-split"/></svg><svg width="16" height="16"><use href="#s-split"/></svg><span>64 40 24 16</span></div>
+        <div class="meaning pc">
+          <p><b>의미</b><span>"N분의 1". 이름 그대로 똑같이 나누는 서비스라는 뜻이에요.</span></p>
+          <p><b>주의</b><span>16px에서 틈이 1px 아래로 줄어 그냥 식빵으로 보여요. 자동 확인이라는 v2의 차이는 담지 못해요.</span></p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="opt-head"><div class="row"><h3>3안 v1 다듬기</h3></div><p>v1 구조를 유지하고 두께와 색만 정리했어요.</p></div>
+        <div class="logo-stage">
+          <div class="stage light"><svg style="color:var(--logo);--sym-in:#FFEFD3" aria-label="3안 로고"><use href="#s-butter"/></svg></div>
+          <div class="stage darkbg"><svg style="color:var(--logo);--sym-in:#4A2C10" aria-hidden="true"><use href="#s-butter"/></svg></div>
+        </div>
+        <div class="icons">
+          <figure><div class="appicon white"><svg style="color:var(--logo);--sym-in:#FFEFD3"><use href="#s-butter"/></svg></div><figcaption>흰 바탕</figcaption></figure>
+          <figure><div class="appicon fill"><svg style="--sym-in:#FFEFD3"><use href="#s-butter"/></svg></div><figcaption>색 바탕</figcaption></figure>
+        </div>
+        <div class="ladder"><svg width="64" height="64"><use href="#s-butter"/></svg><svg width="40" height="40"><use href="#s-butter"/></svg><svg width="24" height="24"><use href="#s-butter"/></svg><svg width="16" height="16"><use href="#s-butter"/></svg><span>64 40 24 16</span></div>
+        <div class="meaning pc">
+          <p><b>의미</b><span>v1을 쓰던 사람이 바로 알아봐요. 바뀌는 게 가장 적어요.</span></p>
+          <p><b>주의</b><span>두 톤 구조라 24px 아래에서 테두리와 사선이 뭉개져요. 다크 바탕에서는 안쪽 색을 따로 정해야 해요.</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 워드마크 -->
+  <section class="block dir-b" aria-labelledby="s-wm">
+    <div class="bhead"><h2 id="s-wm">워드마크 방향</h2><p>로고 옆 "엔빵" 글자의 방향이에요. 지금은 무료 서체로 느낌만 맞춰 봤어요. 확정하면 글자를 직접 그려서 식빵 실루엣과 둥근 정도를 맞춰요.</p></div>
+    <div class="grid2">
+      <div class="panel wm">
+        <div class="opt-head"><div class="row"><span class="rec">추천</span><h3>둥근 글자</h3></div><p>v1처럼 굵고 둥글어요. 식빵 실루엣의 둥근 모서리와 잘 맞아요. 참고 서체 Jua.</p></div>
+        <div class="wm-row"><svg><use href="#s-check"/></svg><span class="t round">엔빵</span></div>
+        <div class="wm-row dk"><svg><use href="#s-check"/></svg><span class="t round">엔빵</span></div>
+      </div>
+      <div class="panel wm">
+        <div class="opt-head"><div class="row"><h3>단정한 글자</h3></div><p>금융 앱처럼 반듯하고 무게감이 있어요. 친근함은 로고가 맡아요. 참고 서체 Gothic A1 ExtraBold.</p></div>
+        <div class="wm-row"><svg><use href="#s-check"/></svg><span class="t clean">엔빵</span></div>
+        <div class="wm-row dk"><svg><use href="#s-check"/></svg><span class="t clean">엔빵</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 정할 것 -->
+  <section class="block" aria-labelledby="s-decide">
+    <div class="bhead"><h2 id="s-decide">정해 주실 것</h2></div>
+    <div class="panel decide">
+      <ol>
+        <li><b>메인 색</b> <span>A안 토스트 앰버, B안 버터 옐로, C안 크러스트 브라운 중 하나. 추천은 A안이에요.</span></li>
+        <li><b>로고</b> <span>1안 확인 토스트, 2안 나눈 토스트, 3안 v1 다듬기 중 하나. 추천은 1안이에요.</span></li>
+        <li><b>앱 아이콘 바탕</b> <span>흰 바탕과 색 바탕 중 하나. 홈 화면에서 눈에 띄는 쪽은 색 바탕이에요.</span></li>
+        <li><b>워드마크</b> <span>둥근 글자와 단정한 글자 중 하나.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <p class="foot">원본은 레포의 design/brand/proposal/index.html이에요. 색을 정하면 tokens.yaml의 brand 팔레트와 디자인 시스템 미리보기에 반영해요.</p>
+</main>
+
+<script>
+const themeBox = document.getElementById("theme");
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === t)));
+  try { localStorage.setItem("nb-brand-theme", t); } catch (e) {}
+}
+let saved = null; try { saved = localStorage.getItem("nb-brand-theme"); } catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBox.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setTheme(b.dataset.v); });
+</script>
