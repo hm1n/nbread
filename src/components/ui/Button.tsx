@@ -33,7 +33,8 @@ export function buttonClass({
   fullWidth?: boolean;
 }) {
   return cn(
-    "inline-flex select-none items-center justify-center whitespace-nowrap transition-[background-color,transform] duration-fast ease-standard active:scale-[0.98] disabled:pointer-events-none disabled:bg-bg-disabled disabled:text-fg-disabled",
+    // 누르면 면 색이 바뀌고 SEED 공식만큼 작아져요. 비활성에서 활성으로 바뀔 때도 색이 이어져요.
+    "motion-press inline-flex select-none items-center justify-center whitespace-nowrap disabled:pointer-events-none disabled:bg-bg-disabled disabled:text-fg-disabled",
     variantClass[variant],
     sizeClass[size],
     fullWidth && "w-full",

@@ -30,10 +30,11 @@ export function TextField({
       <label htmlFor={id} className="text-row-detail font-medium text-fg-muted">
         {label}
       </label>
+      {/* 테두리는 늘 그려 두고 색만 바꿔요. 포커스와 오류 표시가 뚝 생기지 않고 서서히 나타나요. */}
       <div
         className={cn(
-          "flex h-14 items-center gap-2 rounded-md bg-bg-neutral-weak px-[18px] focus-within:outline focus-within:outline-2 focus-within:outline-stroke-focus-ring",
-          error && "outline outline-2 outline-fg-critical",
+          "flex h-14 items-center gap-2 rounded-md bg-bg-neutral-weak px-[18px] outline outline-2 transition-[outline-color] duration-fast ease-standard focus-within:outline-stroke-focus-ring",
+          error ? "outline-fg-critical" : "outline-transparent",
         )}
       >
         <input
@@ -48,7 +49,7 @@ export function TextField({
         {unit && <span className="flex-none text-body text-fg-muted">{unit}</span>}
       </div>
       {error && (
-        <p id={errorId} className="text-row-detail text-fg-critical">
+        <p id={errorId} className="motion-fade-in text-row-detail text-fg-critical">
           {error}
         </p>
       )}

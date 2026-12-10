@@ -37,7 +37,7 @@ export function TopNavigation({
 }
 
 const iconButtonClass =
-  "relative grid size-11 place-items-center rounded-[12px] text-fg-neutral transition-colors duration-fast active:bg-bg-transparent-pressed";
+  "relative grid size-11 place-items-center rounded-[12px] text-fg-neutral transition-colors duration-fast ease-standard active:bg-bg-transparent-pressed";
 
 /** 아이콘만 있는 버튼은 터치 영역 44px 이상이고 이름표가 있어야 해요. */
 export function NavIconLink({

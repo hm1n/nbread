@@ -14,6 +14,8 @@ type ListRowProps = {
   /** 누르면 시트를 여는 것처럼 화면 안에서 동작하는 행이에요. */
   onClick?: () => void;
   showArrow?: boolean;
+  /** 새로 들어온 결과라서 1초 동안 한 번 밝혀 보여줄 행이에요. 처음 그려질 때나 false에서 true로 바뀔 때 한 번 움직여요. */
+  highlighted?: boolean;
   className?: string;
 };
 
@@ -30,6 +32,7 @@ export function ListRow({
   href,
   onClick,
   showArrow = Boolean(href),
+  highlighted = false,
   className,
 }: ListRowProps) {
   const content = (
@@ -44,13 +47,18 @@ export function ListRow({
     </>
   );
 
+  // 강조 면도 눌림 면처럼 좌우 8px 바깥까지 칠해요.
+  const surface = "-mx-2 w-[calc(100%+16px)] rounded-md px-2";
   const base = cn(
     "flex w-full items-center gap-3.5 py-row-y",
     detail ? "min-h-[72px]" : "min-h-[60px]",
+    highlighted && cn(surface, "motion-highlight"),
     className,
   );
-  const pressable =
-    "-mx-2 w-[calc(100%+16px)] rounded-md px-2 transition-colors duration-fast active:bg-bg-transparent-pressed";
+  const pressable = cn(
+    surface,
+    "transition-colors duration-fast ease-standard active:bg-bg-transparent-pressed",
+  );
 
   if (href) {
     return (

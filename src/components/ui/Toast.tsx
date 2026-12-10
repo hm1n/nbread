@@ -6,13 +6,16 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { animationsSettled } from "./motion";
 
 // SEED Snackbar 기준이에요.
 // 화면 아래, 하단 버튼 위에 떠요. 한 번에 하나만 보여주고 나머지는 차례를 기다려요.
 // 4초 동안 보이고, 행동이 있으면 6초예요. 누르고 있는 동안은 사라지지 않아요.
+// 아래에서 올라오며 나타나고, 사라질 때도 아래로 내려가며 흐려진 뒤에 다음 토스트가 올라와요.
 
 const DURATION_MS = 4000;
 const DURATION_WITH_ACTION_MS = 6000;
@@ -32,22 +35,40 @@ const ToastContext = createContext<((options: ToastOptions) => void) | null>(nul
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [queue, setQueue] = useState<QueuedToast[]>([]);
   const [held, setHeld] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const toastRef = useRef<HTMLDivElement>(null);
   const current = queue[0];
 
   const show = useCallback((options: ToastOptions) => {
     setQueue((items) => [...items, { ...options, id: Date.now() + Math.random() }]);
   }, []);
 
-  const dismiss = useCallback(() => setQueue((items) => items.slice(1)), []);
+  // 바로 치우지 않고 나가는 모션부터 시작해요.
+  const dismiss = useCallback(() => setLeaving(true), []);
 
   useEffect(() => {
-    if (!current || held) return;
+    const element = toastRef.current;
+    if (!leaving || !element) return;
+    let cancelled = false;
+    void animationsSettled(element).then(() => {
+      if (cancelled) return;
+      setQueue((items) => items.slice(1));
+      setLeaving(false);
+      setHeld(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [leaving]);
+
+  useEffect(() => {
+    if (!current || held || leaving) return;
     const timer = window.setTimeout(
       dismiss,
       current.actionLabel ? DURATION_WITH_ACTION_MS : DURATION_MS,
     );
     return () => window.clearTimeout(timer);
-  }, [current, held, dismiss]);
+  }, [current, held, leaving, dismiss]);
 
   const value = useMemo(() => show, [show]);
 
@@ -61,10 +82,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {current && (
           <div
             key={current.id}
+            ref={toastRef}
+            data-state={leaving ? "closed" : "open"}
             onPointerDown={() => setHeld(true)}
             onPointerUp={() => setHeld(false)}
             onPointerLeave={() => setHeld(false)}
-            className="pointer-events-auto flex animate-toast-in items-center justify-between gap-3 rounded-md bg-bg-inverse px-4 py-3.5 text-body-small text-bg-layer-default shadow-s3"
+            className="motion-toast pointer-events-auto flex items-center justify-between gap-3 rounded-md bg-bg-inverse px-4 py-3.5 text-body-small text-bg-layer-default shadow-s3 data-[state=closed]:pointer-events-none"
           >
             <span>{current.message}</span>
             {current.actionLabel && (

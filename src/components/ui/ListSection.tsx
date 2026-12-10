@@ -35,6 +35,7 @@ export function ListSection({
 /**
  * 처리가 끝난 묶음을 접어 둘 때 써요. P7
  * 제목은 한 단계 낮춰 보여주고, 브라우저 기본 details로 열고 닫아서 스크립트가 필요 없어요.
+ * 높이가 바뀌는 모션은 ::details-content를 아는 브라우저에서만 보여요. 나머지는 열 때 서서히 나타나요.
  */
 export function CollapsibleSection({
   title,
@@ -46,15 +47,15 @@ export function CollapsibleSection({
   children: ReactNode;
 }) {
   return (
-    <details className="group mt-5">
-      <summary className="flex cursor-pointer list-none items-center justify-between py-row-y text-body-small font-semibold text-fg-muted [&::-webkit-details-marker]:hidden">
+    <details className="motion-collapsible group mt-5">
+      <summary className="-mx-2 flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-row-y text-body-small transition-colors duration-fast ease-standard active:bg-bg-transparent-pressed font-semibold text-fg-muted [&::-webkit-details-marker]:hidden">
         <span>
           {title} <span className="tabular-nums">{count}</span>
         </span>
         <Icon
           name="chevron-down"
           size={18}
-          className="text-fg-subtle transition-transform duration-base group-open:rotate-180"
+          className="text-fg-subtle transition-transform duration-base ease-standard group-open:rotate-180 motion-reduce:transition-none"
         />
       </summary>
       {children}
