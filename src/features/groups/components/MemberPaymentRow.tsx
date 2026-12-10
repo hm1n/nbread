@@ -14,10 +14,13 @@ import type { Member, Settlement } from "../types";
 export function MemberPaymentRow({
   settlement,
   member,
+  highlighted = false,
   onEdit,
 }: {
   settlement: Settlement;
   member: Member;
+  /** 방금 상태가 바뀌었거나 새로 들어온 자동 정산 결과라서 잠깐 밝혀 보여줄 행이에요. */
+  highlighted?: boolean;
   /** 수동으로 정산한 행을 누르면 수정 시트를 열어요. */
   onEdit?: () => void;
 }) {
@@ -28,6 +31,7 @@ export function MemberPaymentRow({
       <ListRow
         leading={<Avatar name={member.name} />}
         title={member.name}
+        highlighted={highlighted}
         detail={`${formatPeriod(settlement.period)}분 ${formatWon(settlement.amount)}`}
         trailing={
           <ButtonLink
@@ -54,6 +58,7 @@ export function MemberPaymentRow({
     detail: settlementDetailText(settlement),
     trailing,
     showArrow: false,
+    highlighted,
   };
 
   if (settlement.status === "needs_review") return <ListRow {...common} href={routes.review} />;

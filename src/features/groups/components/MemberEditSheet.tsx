@@ -15,12 +15,15 @@ export type MemberEditResult = { memberId: string; name: string; shareAmount: nu
  * 입금자명 지우기는 되돌릴 수 없어서 다이얼로그로 한 번 더 물어요. P5
  */
 export function MemberEditSheet({
+  open,
   member,
   title,
   onClose,
   onSave,
   onRemoveAlias,
 }: {
+  open: boolean;
+  /** 시트가 닫히는 동안에도 내용이 남도록 닫을 때 비우지 않고 그대로 넘겨요. */
   member: Member | null;
   title: string;
   onClose: () => void;
@@ -29,7 +32,9 @@ export function MemberEditSheet({
 }) {
   const [name, setName] = useState(member?.name ?? "");
   const [amount, setAmount] = useState(String(member?.shareAmount ?? ""));
-  const [aliasToRemove, setAliasToRemove] = useState<string | null>(null);
+  // 다이얼로그가 닫히는 동안 제목이 비지 않게 지울 입금자명은 닫아도 남겨 둬요.
+  const [aliasDialog, setAliasDialog] = useState({ open: false, alias: "" });
+  const closeAliasDialog = () => setAliasDialog((state) => ({ ...state, open: false }));
 
   const shareAmount = Number(amount.replace(/[^0-9]/g, ""));
   const valid = name.trim().length > 0 && shareAmount > 0;
@@ -37,7 +42,7 @@ export function MemberEditSheet({
   return (
     <>
       <BottomSheet
-        open={member !== null}
+        open={open && member !== null}
         onClose={onClose}
         title={title}
         footer={
@@ -81,7 +86,11 @@ export function MemberEditSheet({
                 {member.depositorAliases.map((alias) => (
                   <li key={alias} className="flex min-h-12 items-center justify-between">
                     <span className="text-body">{alias}</span>
-                    <Button variant="ghost" size="small" onClick={() => setAliasToRemove(alias)}>
+                    <Button
+                      variant="ghost"
+                      size="small"
+                      onClick={() => setAliasDialog({ open: true, alias })}
+                    >
                       지우기
                     </Button>
                   </li>
@@ -97,13 +106,13 @@ export function MemberEditSheet({
       </BottomSheet>
 
       <AlertDialog
-        open={aliasToRemove !== null}
-        onClose={() => setAliasToRemove(null)}
+        open={aliasDialog.open}
+        onClose={closeAliasDialog}
         onConfirm={() => {
-          if (aliasToRemove) onRemoveAlias(aliasToRemove);
-          setAliasToRemove(null);
+          onRemoveAlias(aliasDialog.alias);
+          closeAliasDialog();
         }}
-        title={`'${aliasToRemove ?? ""}' 입금자명을 지울까요?`}
+        title={`'${aliasDialog.alias}' 입금자명을 지울까요?`}
         description="다음 입금부터 자동으로 확인하지 않고 다시 물어봐요."
         confirmLabel="지우기"
         destructive

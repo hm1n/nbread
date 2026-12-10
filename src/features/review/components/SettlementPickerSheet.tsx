@@ -54,7 +54,8 @@ export function SettlementPickerSheet({
         />
       }
     >
-      <fieldset>
+      {/* "직접 고를게요"로 내용이 바뀌면 새 목록이 서서히 나타나요. */}
+      <fieldset key={String(showAll)} className={showAll ? "motion-fade-in" : undefined}>
         <legend className="sr-only">정산 후보</legend>
         {options.map((option) => (
           <RadioRow

@@ -48,11 +48,8 @@ export function SettlementEditSheet({
 
   const target = initialRow ?? picked;
 
-  const close = () => {
-    setPicked(null);
-    setStatus("paid");
-    onClose();
-  };
+  // 닫히는 모션 동안 내용이 바뀌지 않게 입력값은 그대로 둬요. 다시 열 때는 부모가 key를 바꿔 처음부터 시작해요.
+  const close = onClose;
 
   if (!target) {
     return (
@@ -103,7 +100,8 @@ export function SettlementEditSheet({
         />
       }
     >
-      <fieldset>
+      {/* 목록에서 그룹원을 골라 내용이 바뀌면 새 내용이 서서히 나타나요. */}
+      <fieldset className={picked ? "motion-fade-in" : undefined}>
         <legend className="sr-only">납부 상태</legend>
         <RadioRow
           name="manual-status"
@@ -122,7 +120,7 @@ export function SettlementEditSheet({
         />
       </fieldset>
       {status === "paid" && (
-        <label className="mt-2 flex items-center justify-between gap-4 py-2.5 text-body-small">
+        <label className="motion-fade-in mt-2 flex items-center justify-between gap-4 py-2.5 text-body-small">
           <span className="text-fg-muted">받은 날</span>
           <input
             type="date"

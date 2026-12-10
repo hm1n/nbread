@@ -118,7 +118,7 @@ function HomeCard({
   return (
     <Link
       href={href}
-      className="flex items-center gap-3.5 rounded-xl bg-bg-neutral-weak px-5 py-[18px] transition-colors duration-fast active:bg-bg-neutral-weak-pressed"
+      className="motion-press flex items-center gap-3.5 rounded-xl bg-bg-neutral-weak px-5 py-[18px] active:bg-bg-neutral-weak-pressed"
     >
       <Avatar icon={icon} tone="informative" />
       <span className="flex min-w-0 flex-1 flex-col gap-between-text">

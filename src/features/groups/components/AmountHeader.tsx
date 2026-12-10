@@ -31,8 +31,9 @@ export function AmountHeader({
         aria-valuenow={Math.round(summary.progress * 100)}
         className="mt-3 h-2 overflow-hidden rounded-full bg-bg-neutral-weak"
       >
+        {/* 모은 비율이 바뀌면 막대가 이어서 늘거나 줄어요. 동작 줄이기 설정이면 바로 바뀌어요. */}
         <div
-          className="h-full rounded-full bg-fg-neutral"
+          className="h-full rounded-full bg-fg-neutral transition-[width] duration-slow ease-standard motion-reduce:transition-none"
           style={{ width: `${summary.progress * 100}%` }}
         />
       </div>

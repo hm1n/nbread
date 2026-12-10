@@ -39,7 +39,7 @@ export function ReviewCard({
 
       <Link
         href={routes.transaction(transaction.id)}
-        className="flex justify-between rounded-md bg-bg-layer-basement px-4 py-3.5 text-row-title tabular-nums active:bg-bg-neutral-weak"
+        className="motion-press flex justify-between rounded-md bg-bg-layer-basement px-4 py-3.5 text-row-title tabular-nums active:bg-bg-neutral-weak"
       >
         <span>{transaction.depositorName}</span>
         <span>{formatWon(transaction.amount)}</span>

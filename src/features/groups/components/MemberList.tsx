@@ -35,7 +35,12 @@ export function MemberList({
   children: ReactNode;
 }) {
   const [members, setMembers] = useState(initialMembers);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  // 시트가 닫히는 동안에도 내용이 남도록 닫을 때 id는 지우지 않아요. session은 열 때마다 바뀌어요.
+  const [editor, setEditor] = useState({ open: false, id: null as string | null, session: 0 });
+  const editingId = editor.id;
+  const openEditor = (id: string) =>
+    setEditor((state) => ({ open: true, id, session: state.session + 1 }));
+  const closeEditor = () => setEditor((state) => ({ ...state, open: false }));
   const showToast = useToast();
 
   const draft: Member = {
@@ -52,7 +57,7 @@ export function MemberList({
       : (members.find((member) => member.id === editingId) ?? null);
 
   const save = async (result: MemberEditResult) => {
-    setEditingId(null);
+    closeEditor();
     if (result.memberId === NEW_MEMBER_ID) {
       setMembers((items) => [
         ...items,
@@ -99,23 +104,24 @@ export function MemberList({
             trailing={
               <span className="text-row-title tabular-nums">{formatWon(member.shareAmount)}</span>
             }
-            onClick={() => setEditingId(member.id)}
+            onClick={() => openEditor(member.id)}
             showArrow
           />
         ))}
       </ScreenBody>
       <BottomCTA
         primary={
-          <Button size="cta" onClick={() => setEditingId(NEW_MEMBER_ID)}>
+          <Button size="cta" onClick={() => openEditor(NEW_MEMBER_ID)}>
             그룹원 추가하기
           </Button>
         }
       />
       <MemberEditSheet
-        key={editingId ?? "none"}
+        key={editor.session}
+        open={editor.open}
         member={editing}
         title={editingId === NEW_MEMBER_ID ? "그룹원 추가" : "그룹원 정보"}
-        onClose={() => setEditingId(null)}
+        onClose={closeEditor}
         onSave={save}
         onRemoveAlias={removeAlias}
       />
