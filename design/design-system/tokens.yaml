@@ -1,4 +1,5 @@
-# 엔빵 디자인 토큰 초안 v0.2
+# 엔빵 디자인 토큰 초안 v0.3
+# v0.3: 모션 토큰 세 개를 잠정으로 추가했어요. foundations.md 6장 참고.
 # v0.2: 여백을 넓히고 글자 위계를 다시 잡았어요. 미리보기 피드백 "빽빽하고 여백이 적다"를 반영했어요.
 # 구조: scale → semantic → component. 화면은 semantic만 써요.
 # 이름 규칙과 스케일 값은 SEED(Apache 2.0)를 참고했어요. 색 값은 브랜드 탐색 뒤에 채워요.
@@ -115,6 +116,10 @@ semantic:
     easing-standard: { value: "cubic-bezier(0.35, 0, 0.35, 1)" }
     easing-enter: { value: "cubic-bezier(0, 0, 0.15, 1)" }
     easing-exit: { value: "cubic-bezier(0.35, 0, 1, 1)" }
+    # v0.3 인터랙션 고도화에서 추가했어요. 값은 잠정이라 실제 기기 확인 뒤 확정해요.
+    duration-highlight: { value: 1000ms, description: 새 결과 행을 한 번 밝히는 시간 }
+    offset: { value: 8px, description: 토스트처럼 아래에서 올라오는 요소의 이동 거리 }
+    scale-from: { value: 0.96, description: 다이얼로그가 나타날 때 시작 크기, 카드가 빠질 때 끝 크기 }
   text:   # 용도 스타일
     amount-hero: { scale: t12, weight: bold, numeric: tabular, letter-spacing: -3% }
     screen-title: { scale: t9, weight: bold, letter-spacing: -2.5% }
